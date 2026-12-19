@@ -28,16 +28,26 @@ Cómo funciona el modo estrategia de Imperivm, explicado con palabras propias a 
 - Aquí: el botón Capturar sale al acercar tropas. Las aldeas neutrales caen en 3 s; las enemigas, en unos 15 s; un foro, en unos 40 s sin defensores.
 
 **A8. Héroes y ejércitos.** Original: un héroe manda hasta 50 tropas, que reciben parte de su experiencia.
-- Formaciones: **línea**, **bloque** y **caballería a los lados**. Dan ventaja si el ejército aguanta la posición.
+- Formaciones, solo con ventaja si el ejército está quieto. Números de la tercera entrega, como orientación: **línea**, +2 ataque, +2 armadura y +20 % de alcance; **bloque**, +6 armadura; **caballería**, +4 ataque y +20 % de alcance.
 - Aquí: botón para unir y soltar tropas, y el ejército marcha al paso del más lento.
 
-**A9. Niveles.** Tropas y héroes suben de nivel al luchar. Original: cada nivel da 5 de vida a la tropa y 20 al héroe, y el daño depende del nivel del atacante contra la defensa del rival.
+**A9. Niveles.** Tropas y héroes suben de nivel al luchar. Original: cada nivel da 5 de vida a la tropa y 20 al héroe, y el daño depende del nivel del atacante contra la defensa del rival. En la tercera entrega, un 4 % de ventaja por cada nivel de diferencia.
 
 **A10. Las dos nieblas.** Negro para lo que nunca se ha visto. Bruma para lo visto antes: se ve el terreno y los edificios, pero no las tropas. Claro alrededor de lo tuyo.
 
-**A11. Puestos avanzados.** Original: el de piedra, con 2.000 de oro guardado, da 8 de oro cada 2 s. El de madera cambia comida por oro. Los dos curan y protegen a quien está dentro, y disparan según cuánta gente haya.
+**A11. Puestos avanzados.** Original: el de piedra, con 2.000 de oro guardado, da 8 de oro cada 2 s. El de madera cambia comida por oro. Los dos curan y protegen a quien está dentro, y disparan según cuánta gente haya. La primera captura da 500 de oro.
 
-**A12. Especialidades de tropa.** Una por tipo, sencilla y visible: lanceros que aguantan mejor quietos, caballería que carga, arqueros que reparten flechas, y élite con golpe fuerte.
+**A12. Tropas y especialidades.** Una especialidad por tipo, sencilla y visible.
+
+| Tipo en el código | Roma | Galos | Especialidad |
+|---|---|---|---|
+| `infanteria` | Legionario | Guerrero | Barata y versátil |
+| `arquero` | Arquero | Arquero | Daña también a los de al lado. Brilla en la muralla |
+| `lancero` | Príncipe | Lancero | Resiste más si está quieto. Bueno contra caballería |
+| `elite` | Pretoriano | Guerrero con hacha | Pretoriano: devuelve parte del daño. Hacha: golpe muy fuerte, débil contra arqueros |
+| `caballeria` | Équite | Jinete | Carga: el primer golpe tras correr hace mucho más daño |
+| `sanador` | Sacerdote | Druida | Cura |
+| `heroe` | Héroe | Héroe | Manda, forma y da experiencia |
 
 **A13. Curación y magia básica.** Sacerdotes y druidas curan. Una habilidad más por bando: la ira de Júpiter para Roma y la invisibilidad corta para los galos.
 
@@ -62,4 +72,6 @@ Cómo funciona el modo estrategia de Imperivm, explicado con palabras propias a 
 
 ## Fortificación: el añadido de Iker
 
-El manual no cuenta cómo fortificar, así que estas reglas son propias. Están en la sección 4.4 de `PLAN.md`: tres niveles de muralla, torres, puertas, foso, arqueros en el adarve y brechas.
+El manual del primer juego no habla de esto. En la tercera entrega hay centinelas en las murallas, y hay que vencerlos antes de capturar el foro. Aquí se va más allá: tres niveles de muralla, torres, puertas, foso, arqueros que el jugador sube al adarve y brechas. Las reglas están en `docs/diseno/ciudad.md`.
+
+**Cómo se toma una ciudad:** vaciar la muralla de arqueros, abrir hueco con ariete o escalas, entrar, limpiar las calles y capturar el foro.

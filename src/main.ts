@@ -31,4 +31,5 @@ function ajustar(): void {
 }
 addEventListener('resize', ajustar);
 ajustar();
+if (new URLSearchParams(location.search).get('prueba') === 'multitud') await (await import('./pruebas/multitud')).pruebaMultitud(render, escena, camara);
 document.documentElement.dataset.listo = '1'; // lo espera tools/shots/shot.mjs

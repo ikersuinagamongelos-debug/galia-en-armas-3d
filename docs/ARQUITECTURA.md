@@ -1,0 +1,108 @@
+# Arquitectura
+
+## La idea
+
+```
+ jugador ─┐                      ┌─> render  (dibuja)
+          ├─ Orden ─> sim ─> Evento ─> ui      (informa)
+ IA ──────┘      (reglas)        └─> sonido
+```
+
+- **`sim` manda.** Tiene todas las reglas y no sabe que existe una pantalla.
+- El jugador y la IA hacen lo mismo: mandar órdenes. La IA no tiene atajos.
+- `render` y `ui` leen y nunca cambian la partida.
+- Si un día se pasa a otro motor, `sim`, `gen` y `data` sirven tal cual.
+
+## Quién puede importar a quién
+
+| Carpeta | Puede usar |
+|---|---|
+| `data` | nada |
+| `sim` | `data` |
+| `gen` | `data`, `sim/azar`, `sim/nav` |
+| `render` | `data`, `sim`, `gen` |
+| `ui` | `data`, `sim` |
+| `juego` | todo: es quien lo une |
+
+`npm run revisar` lo comprueba, también antes de publicar.
+
+## Tamaño de los archivos
+
+- TypeScript y CSS: **300 líneas como máximo**. Lo normal es entre 80 y 200.
+- Python: 350.
+- Un archivo, una responsabilidad. Si al describirlo hace falta una "y", son dos.
+- Se divide por responsabilidad, no por longitud: nada de `combate2.ts` ni de `utilidades.ts` donde cabe todo.
+- Primero se divide y después se añade.
+
+## Mapa de archivos
+
+Es la guía. Se puede cambiar si hay un motivo, apuntándolo en `DECISIONES.md`.
+
+```
+src/
+  main.ts                  arranque y poco más
+  juego/
+    partida.ts             une mundo, dibujo e interfaz
+    bucle.ts               paso fijo a 20 por segundo e interpolación
+    guardar.ts             guardado con número de versión
+  data/
+    tropas.ts  edificios.ts  muralla.ts  bandos.ts  formaciones.ts
+    economia.ts  dificultad.ts  textos.ts
+  gen/
+    mapa.ts                llama a las fases en orden
+    relieve.ts  erosion.ts  rios.ts  canones.ts  bosques.ts  caminos.ts
+    emplazamientos.ts      puntúa dónde poner cada ciudad
+    ciudad/  trazado.ts  muralla.ts  parcelas.ts  nivelar.ts
+    validar.ts  trabajador.ts
+  sim/
+    mundo.ts  ordenes.ts  eventos.ts  paso.ts  azar.ts      ya creados
+    crear.ts               mundo inicial a partir del mapa
+    aplicar.ts             comprueba y reparte cada orden
+    vecinos.ts             índice espacial
+    nav/  rejilla.ts  campo.ts  capas.ts  cambios.ts        suelo, adarve, puertas y brechas
+    sistemas/
+      movimiento.ts  separacion.ts  objetivos.ts  combate.ts  flechas.ts
+      racion.ts  produccion.ts  poblacion.ts  mulas.ts  reclutar.ts  mejoras.ts
+      captura.ts  experiencia.ts  heroes.ts  formacion.ts  curar.ts
+      defensas.ts  asedio.ts  vision.ts  neutrales.ts  victoria.ts
+    ia/  cerebro.ts  explorar.ts  economia.ts  ejercito.ts  defender.ts  asediar.ts
+  render/
+    escena.ts  camara.ts  luz.ts  calidad.ts  recursos.ts
+    terreno/  malla.ts  material.ts      agua/  rio.ts
+    vegetacion/  arboles.ts  hierba.ts   niebla/  textura.ts  aplicar.ts
+    ciudad/  muralla.ts  edificios.ts  danos.ts
+    tropas/  hornear.ts  multitud.ts     ya creados y probados
+             detalle.ts  estado.ts  marcas.ts
+    efectos/  flechas.ts  polvo.ts  fuego.ts  estandartes.ts
+  ui/
+    hud.ts  minimapa.ts  avisos.ts  menus.ts  consejos.ts  sonido.ts  estilo.css
+    entrada/  gestos.ts  seleccion.ts  tocar.ts
+    paneles/  base.ts  foro.ts  cuartel.ts  herreria.ts  arena.ts  templo.ts  taberna.ts  taller.ts  muralla.ts
+tests/        una prueba por mecánica y por sistema
+tools/        blender/  shots/  revisar.mjs
+```
+
+## Reglas de código
+
+- Nombres en español y sin abreviar, como en los archivos ya creados.
+- Funciones sueltas mejor que clases. Clase solo si guarda recursos de la tarjeta gráfica.
+- Los números del juego, en `data`. Un sistema no lleva números sueltos.
+- Cada sistema se prueba solo, con un mundo pequeño hecho a mano.
+- Nada de crear objetos por tropa en cada paso o fotograma.
+
+## Rendimiento
+
+| Medida | Máximo |
+|---|---|
+| Triángulos en pantalla | 400.000 |
+| Llamadas de dibujo | 150 |
+| Tropas en el mapa | 250 |
+| Resolución | `devicePixelRatio` limitado a 1,5 |
+| Sombras | Un mapa de 1024, o 2048 en calidad alta |
+| Descarga inicial | 25 MB |
+
+Tres calidades: baja, media y alta. Empieza en media y baja sola si la media de FPS cae de 25 durante 5 segundos.
+
+- El mapa se genera en un Web Worker.
+- Campos de rutas: uno por fotograma como mucho, y se guardan los 60 últimos.
+- La visión se recalcula 4 veces por segundo, y la IA, una vez cada 1 o 2 segundos.
