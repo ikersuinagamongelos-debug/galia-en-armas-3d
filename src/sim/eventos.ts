@@ -7,4 +7,5 @@ export type Evento =
   | { tipo: 'capturado' | 'atacado'; lugar: number; por: number }
   | { tipo: 'hambre'; tropas: number }
   | { tipo: 'mulaPerdida'; tropa: number }
+  | { tipo: 'hechizo'; cual: 'rayo' | 'niebla'; x: number; z: number }
   | { tipo: 'fin'; ganador: number };

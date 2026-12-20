@@ -12,7 +12,9 @@ export type Orden =
   | { tipo: 'reclutar' | 'mejorar' | 'reparar' | 'cancelar'; lugar: number; que: string }
   | { tipo: 'mula'; lugar: number; hasta: number; recurso: Recurso; cantidad: number; seguir?: boolean }
   | { tipo: 'ruta'; lugar: number; hasta: number | null; recurso: Recurso }
-  | { tipo: 'puerta'; pieza: number; abrir: boolean };
+  | { tipo: 'puerta'; pieza: number; abrir: boolean }
+  | { tipo: 'explorar'; tropas: number[] }
+  | { tipo: 'hechizo'; tropa: number; x: number; z: number };
 
 export interface OrdenDada { bando: 0 | 1; orden: Orden }
 /** Comprueba y aplica una orden. Devuelve '' si vale o el motivo, en español, para enseñarlo al jugador. */

@@ -1,7 +1,10 @@
-import type { Mundo, Tropa } from './mundo';
+import type { Lugar, Mundo, Tropa } from './mundo';
 import { navCambio } from './nav/cambios';
 import { planear } from './nav/capas';
 import type { OrdenDada } from './ordenes';
+import { MULAS } from '../data/economia';
+import { pedirRecluta } from './sistemas/reclutar';
+import { enviarMula } from './sistemas/mulas';
 
 /** Huecos alrededor del destino para que un grupo no se amontone en un punto: espiral de 1,6 m. */
 export function hueco(k: number): [number, number] {
@@ -10,6 +13,10 @@ export function hueco(k: number): [number, number] {
   return [Math.cos(a) * r, Math.sin(a) * r];
 }
 
+const lugarMio = (m: Mundo, o: OrdenDada, id: number): Lugar | string => {
+  const l = m.lugares.find((x) => x.id === id);
+  return !l ? 'Ese lugar no existe' : l.bando !== o.bando ? 'Ese lugar no es tuyo' : l;
+};
 const mias = (m: Mundo, o: OrdenDada, ids: number[]): Tropa[] => ids.map((id) => m.tropas.get(id)).filter((t): t is Tropa => !!t && t.bando === o.bando);
 
 /** Comprueba y aplica una orden. Devuelve '' si vale o el motivo, en español. */
@@ -40,6 +47,33 @@ export function aplicar(m: Mundo, o: OrdenDada): string {
       const ts = mias(m, o, q.tropas);
       for (const t of ts) { t.ruta = []; t.destino = null; t.postura = q.tipo === 'aguantar' ? 'aguantar' : 'quieto'; }
       return ts.length ? '' : 'No hay tropas tuyas elegidas';
+    }
+    case 'reclutar': {
+      const l = lugarMio(m, o, q.lugar);
+      return typeof l === 'string' ? l : pedirRecluta(m, l, q.que);
+    }
+    case 'cancelar': {
+      const l = lugarMio(m, o, q.lugar);
+      if (typeof l === 'string') return l;
+      const p = l.cola.pop();
+      if (!p) return 'No hay nada en cola';
+      l.oro += p.coste; l.poblacion++;
+      return '';
+    }
+    case 'mula': {
+      const l = lugarMio(m, o, q.lugar), hasta = m.lugares.find((x) => x.id === q.hasta) ?? null;
+      if (typeof l === 'string') return l;
+      if (!MULAS.cargas.includes(q.cantidad)) return 'Carga no válida';
+      return enviarMula(m, l, hasta, q.recurso, q.cantidad);
+    }
+    case 'ruta': {
+      const l = lugarMio(m, o, q.lugar);
+      if (typeof l === 'string') return l;
+      if (q.hasta === null) { l.ruta = null; return ''; }
+      const hasta = m.lugares.find((x) => x.id === q.hasta);
+      if (!hasta || hasta.bando !== o.bando) return 'El destino no es tuyo';
+      l.ruta = { hasta: hasta.id, recurso: q.recurso };
+      return '';
     }
     default:
       return 'Esa orden todavía no está disponible';

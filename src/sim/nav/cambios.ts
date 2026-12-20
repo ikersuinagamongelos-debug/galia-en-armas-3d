@@ -2,11 +2,12 @@ import type { Bando, Lugar, Mundo, PiezaMuralla } from '../mundo';
 import { EDIFICIOS } from '../../data/edificios';
 import { NIVELES_MURALLA, MURALLA } from '../../data/muralla';
 import { CELDA, NN } from './rejilla';
+import { vecinosVacios, type Vecinos } from '../vecinos';
 
 /** Datos de navegación que salen del mundo: dónde hay muro o edificio, y los campos de rutas ya calculados. No se guardan. */
-export interface Nav { muro: Int32Array; piezas: Map<number, { p: PiezaMuralla; l: Lugar }>; version: number; campos: Map<string, Float32Array> }
+export interface Nav { muro: Int32Array; piezas: Map<number, { p: PiezaMuralla; l: Lugar }>; version: number; campos: Map<string, Float32Array>; vecinos: Vecinos; ejercitos: Map<number, number> }
 
-export function navVacia(): Nav { return { muro: new Int32Array(NN * NN), piezas: new Map(), version: 0, campos: new Map() }; }
+export function navVacia(): Nav { return { muro: new Int32Array(NN * NN), piezas: new Map(), version: 0, campos: new Map(), vecinos: vecinosVacios(), ejercitos: new Map() }; }
 
 const marcar = (muro: Int32Array, id: number, dentro: (x: number, z: number) => boolean, x0: number, z0: number, x1: number, z1: number): void => {
   for (let j = Math.max(0, Math.floor(z0 / CELDA)); j <= Math.min(NN - 1, Math.floor(z1 / CELDA)); j++)

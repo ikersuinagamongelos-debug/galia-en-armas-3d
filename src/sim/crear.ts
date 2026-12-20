@@ -14,14 +14,14 @@ export interface LugarInicial {
 }
 
 export function nuevoLugar(m: Mundo, tipo: TipoLugar, nombre: string, bando: Bando, x: number, z: number, radio: number): Lugar {
-  const l: Lugar = { id: m.siguienteId++, tipo, nombre, bando, x, z, radio, oro: 0, comida: 0, poblacion: 0, poblacionMax: 0, lealtad: 100, edificios: [], muralla: [], cola: [], ruta: null, emplazamiento: 'llano', escaleras: [] };
+  const l: Lugar = { id: m.siguienteId++, tipo, nombre, bando, x, z, radio, oro: 0, comida: 0, poblacion: 0, poblacionMax: 0, lealtad: 100, edificios: [], muralla: [], cola: [], ruta: null, tomado: false, emplazamiento: 'llano', escaleras: [] };
   m.lugares.push(l);
   return l;
 }
 
 export function nuevaTropa(m: Mundo, tipo: TipoTropa, bando: Bando, x: number, z: number): Tropa {
   const vida = TROPAS[tipo].vida;
-  const t: Tropa = { id: m.siguienteId++, tipo, bando, x, z, capa: 0, rumbo: 0, vida, vidaMax: vida, nivel: 1, experiencia: 0, racion: TROPAS[tipo].comida, postura: 'quieto', destino: null, objetivo: 0, heroe: 0, recarga: 0, ruta: [] };
+  const t: Tropa = { id: m.siguienteId++, tipo, bando, x, z, capa: 0, rumbo: 0, vida, vidaMax: vida, nivel: 1, experiencia: 0, racion: TROPAS[tipo].comida, postura: 'quieto', destino: null, objetivo: 0, heroe: 0, recarga: 0, ruta: [], impulso: 0, invisible: 0, casa: 0, dentro: 0 };
   m.tropas.set(t.id, t);
   return t;
 }

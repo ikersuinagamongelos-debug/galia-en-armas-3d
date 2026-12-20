@@ -17,6 +17,12 @@ export interface Tropa {
   postura: Postura; destino: [number, number, Capa] | null; objetivo: number; // id de tropa, pieza o edificio; 0 = ninguno
   heroe: number; recarga: number; carga?: { recurso: Recurso; cantidad: number };
   ruta: number[]; // puntos de paso pendientes: x, z, capa, x, z, capa...
+  impulso: number; // pasos seguidos corriendo (carga de caballería)
+  invisible: number; // pasos que le quedan sin poder ser visto
+  casa: number; // lugar del que sale (mulas, guardias neutrales); 0 = ninguno
+  dentro: number; // edificio en el que está metida; 0 = fuera
+  formacion?: 'linea' | 'bloque' | 'alas'; // solo héroes
+  objeto?: string; // solo héroes
 }
 export type Recurso = 'oro' | 'comida';
 export interface Edificio { id: number; tipo: TipoEdificio; x: number; z: number; giro: number; vida: number; vidaMax: number; dentro: number[] }
@@ -26,6 +32,7 @@ export interface Lugar {
   id: number; tipo: TipoLugar; nombre: string; bando: Bando; x: number; z: number; radio: number;
   oro: number; comida: number; poblacion: number; poblacionMax: number; lealtad: number;
   edificios: Edificio[]; muralla: PiezaMuralla[]; cola: Pedido[]; ruta: { hasta: number; recurso: Recurso } | null;
+  tomado: boolean; // ya capturado alguna vez (premio de la primera captura)
   emplazamiento: string; escaleras: [number, number, number, number][]; // escalera: base en el suelo de dentro y llegada al adarve
 }
 export interface Mundo {
