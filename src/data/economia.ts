@@ -13,9 +13,9 @@ export const CAPTURA = {
   radio: 16, segundosNeutral: 3, segundosAldea: 15, segundosForo: 40, recupera: 0.05, trasCaptura: 30,
 };
 export const PUESTOS = { oroPiedra: 8, oroGuardadoPiedra: 2000, premioPrimera: 500, cambioComida: 4, cambioOro: 2 };
-export const RECLUTA: Record<string, { edificio: 'cuartel' | 'establo' | 'templo' | 'arena'; segundos: number }> = {
+export const RECLUTA: Record<string, { edificio: 'cuartel' | 'establo' | 'templo' | 'arena' | 'taller'; segundos: number }> = {
   infanteria: { edificio: 'cuartel', segundos: 8 }, arquero: { edificio: 'cuartel', segundos: 9 }, lancero: { edificio: 'cuartel', segundos: 10 },
   elite: { edificio: 'cuartel', segundos: 16 }, caballeria: { edificio: 'establo', segundos: 14 }, sanador: { edificio: 'templo', segundos: 14 },
-  heroe: { edificio: 'arena', segundos: 25 },
+  heroe: { edificio: 'arena', segundos: 25 }, ariete: { edificio: 'taller', segundos: 40 },
 };
 export const NEUTRALES = { guardias: 6, alejarseMax: 35, premioCampamento: 300, nivelRuina: 3 };

@@ -34,3 +34,8 @@
 | 2026-12-20 | Los soldados se dibujan un 30 % más grandes | A la distancia de la cámara de estrategia, a tamaño real no se leían junto a los edificios |
 | 2026-12-20 | Niveles de detalle: menos de 28 m el 0, menos de 65 m el 1, más lejos el 2; solo el nivel 0 da sombra | 200 soldados: 48.000 triángulos y 17 dibujos con la cámara a 148 m, 156.000 y 25 a 55 m |
 | 2026-12-20 | El ejército inicial aparece en espiral en sitios libres alrededor del centro de la capital | Antes salía dentro del foro y no se veía |
+| 2026-12-20 | Solo el ariete rompe de verdad la muralla; la infantería le hace entre un 6 y un 20 % de su daño (`data/asedio.ts`) y la dureza sube con el nivel | Si cualquiera la tira, la muralla no sirve; si nadie más la toca, un ejército sin ariete queda bloqueado del todo |
+| 2026-12-20 | El ariete no busca tropas: solo va contra tramos, torres y puertas | Es una máquina de asedio; así no se mete solo en las peleas |
+| 2026-12-20 | Las torres en pie disparan solas (28 m, cada 2,5 s) y los puestos, una flecha por cada tropa suya cerca, hasta 4 | `ciudad.md` y A11 |
+| 2026-12-20 | Mejorar la muralla sube toda la ciudad un nivel a la vez y pide un taller; reparar lo deja todo como nuevo, brechas incluidas, a 0,4 de oro por punto de vida | Una sola orden clara por ciudad, sin elegir pieza a pieza en una pantalla de móvil |
+| 2026-12-20 | Las flechas se dibujan un 50 % más largas y claras de lo real | A la distancia de juego una flecha real no se ve |

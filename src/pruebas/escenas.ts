@@ -1,4 +1,7 @@
 import type { Partida } from '../juego/partida';
+import { aplicar } from '../sim/aplicar';
+import { nuevaTropa } from '../sim/crear';
+import { darPaso } from '../sim/paso';
 import { mirar } from '../sim/sistemas/vision';
 
 /** Escenas fijas para capturas. No forman parte del juego. */
@@ -28,6 +31,24 @@ export async function ejecutar(nombre: string, p: Partida): Promise<void> {
     camara.estado.distancia = 30; camara.ir(h.x, h.z + 4);
     await new Promise((r) => setTimeout(r, 1500));
     console.info('soldados', JSON.stringify(p.soldados.cuenta), 'tropas', mundo.tropas.size);
+  }
+  if (nombre === 'asedio') {
+    // Asalto a la puerta de una ciudad enemiga: ariete, arqueros abajo y centinelas en el adarve.
+    const l = mundo.lugares.find((c) => c.tipo === 'ciudad' && c.bando !== jugador && c.muralla.length)!, puerta = l.muralla.find((q) => q.clase === 'puerta')!;
+    const mx = (puerta.ax + puerta.bx) / 2, mz = (puerta.az + puerta.bz) / 2, r = Math.hypot(mx - l.x, mz - l.z), ux = (mx - l.x) / r, uz = (mz - l.z) / r;
+    for (const q of l.muralla.filter((q) => q.clase === 'tramo').sort((a, b) => Math.hypot(a.ax - mx, a.az - mz) - Math.hypot(b.ax - mx, b.az - mz)).slice(0, 2))
+      for (let k = 0; k < 3; k++) { const t = nuevaTropa(mundo, 'arquero', l.bando, q.ax + (q.bx - q.ax) * (k + 0.5) / 3, q.az + (q.bz - q.az) * (k + 0.5) / 3); t.capa = 1; t.postura = 'guarnicion'; }
+    const nuevo = (tipo: 'arquero' | 'infanteria' | 'ariete', n: number, d: number): number[] => Array.from({ length: n }, (_, k) => nuevaTropa(mundo, tipo, jugador, mx + ux * d - uz * ((k % 6) - 2.5) * 1.8, mz + uz * d + ux * ((k % 6) - 2.5) * 1.8 + Math.floor(k / 6) * ux * 1.8).id);
+    const ariete = nuevo('ariete', 1, 14), arqueros = nuevo('arquero', 12, 24), infantes = nuevo('infanteria', 12, 30);
+    const v = mundo.vision[jugador]!; v.fill(2); niebla.actualizar(v); p.ciudades.actualizar(v);
+    aplicar(mundo, { bando: jugador, orden: { tipo: 'atacar', tropas: ariete, objetivo: puerta.id } });
+    aplicar(mundo, { bando: jugador, orden: { tipo: 'avanzar', tropas: arqueros, x: mx + ux * 18, z: mz + uz * 18 } });
+    aplicar(mundo, { bando: jugador, orden: { tipo: 'aguantar', tropas: infantes } });
+    let fl = 0;
+    for (let i = 0; i < 20 * 8; i++) fl += darPaso(mundo, [], aplicar).filter((e) => e.tipo === 'flecha').length;
+    camara.estado.distancia = 38; camara.estado.giro = Math.atan2(ux, uz); camara.ir(mx + ux * 10, mz + uz * 10);
+    await new Promise((res) => setTimeout(res, 1200));
+    console.info('asedio', l.nombre, 'flechas', fl, 'centinelas', [...mundo.tropas.values()].filter((t) => t.capa === 1).map((t) => Math.round(t.vida)).join(','), 'en vuelo', p.flechas.enVuelo, 'puerta', Math.round(puerta.vida), '/', puerta.vidaMax, JSON.stringify(p.soldados.cuenta));
   }
   if (nombre === 'todo') { p.reloj.pausa = true; mundo.vision[jugador]!.fill(2); niebla.actualizar(mundo.vision[jugador]!); p.ciudades.actualizar(mundo.vision[jugador]!); camara.estado.distancia = 300; camara.ir(256, 290); }
 }

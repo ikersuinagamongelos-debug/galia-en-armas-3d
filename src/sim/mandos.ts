@@ -6,6 +6,7 @@ import type { Orden, OrdenDada } from './ordenes';
 import { puntoCaptura } from './sistemas/captura';
 import { lanzar } from './sistemas/curar';
 import { huecosFormacion, unir } from './sistemas/formacion';
+import { puedeRomper, sitioContraPieza } from './sistemas/asedio';
 
 /** Huecos alrededor del destino para que un grupo no se amontone: espiral de 1,6 m. */
 export function hueco(k: number): [number, number] {
@@ -49,9 +50,17 @@ export function mandarTropas(m: Mundo, o: OrdenDada & { orden: Extract<Orden, { 
     case 'mover': case 'avanzar': case 'patrullar':
       return irA(m, ts, q.x, q.z, q.capa ?? 0, q.tipo) ? '' : 'No se puede llegar ahí';
     case 'atacar': {
+      const pz = m.nav.piezas.get(q.objetivo);
+      if (pz) {
+        if (pz.l.bando === o.bando) return 'Esa muralla es tuya';
+        const sirven = ts.filter(puedeRomper);
+        if (!sirven.length || pz.p.vida <= 0) return pz.p.vida <= 0 ? 'Ya hay una brecha' : 'Esas tropas no pueden romper la muralla';
+        for (const t of sirven) { const [x, z] = sitioContraPieza(pz.p, t); t.objetivo = pz.p.id; t.postura = 'atacar'; t.ruta = planear(m, t, x, z, 0); t.toma = 0; }
+        return '';
+      }
       const d = m.tropas.get(q.objetivo);
       if (!d || d.bando === o.bando) return 'Elige un enemigo';
-      for (const t of ts) { t.objetivo = d.id; t.postura = 'atacar'; t.ruta = [d.x, d.z, 0]; t.toma = 0; }
+      for (const t of ts) if (t.tipo !== 'ariete') { t.objetivo = d.id; t.postura = 'atacar'; t.ruta = [d.x, d.z, 0]; t.toma = 0; }
       return '';
     }
     case 'entrar': {

@@ -5,6 +5,7 @@ import type { OrdenDada } from './ordenes';
 import { MULAS } from '../data/economia';
 import { pedirRecluta } from './sistemas/reclutar';
 import { enviarMula } from './sistemas/mulas';
+import { mejorarMuralla, repararMuralla } from './obras';
 
 const lugarMio = (m: Mundo, o: OrdenDada, id: number): Lugar | string => {
   const l = m.lugares.find((x) => x.id === id);
@@ -40,6 +41,12 @@ export function aplicar(m: Mundo, o: OrdenDada): string {
     case 'reclutar': {
       const l = lugarMio(m, o, q.lugar);
       return typeof l === 'string' ? l : pedirRecluta(m, l, q.que);
+    }
+    case 'mejorar': case 'reparar': {
+      const l = lugarMio(m, o, q.lugar);
+      if (typeof l === 'string') return l;
+      if (q.que !== 'muralla') return 'Esa mejora todavía no está disponible';
+      return q.tipo === 'mejorar' ? mejorarMuralla(m, l) : repararMuralla(m, l);
     }
     case 'cancelar': {
       const l = lugarMio(m, o, q.lugar);

@@ -6,7 +6,7 @@ import type { Mundo, Tropa } from '../mundo';
 import { cerca } from '../vecinos';
 import { seVe } from './vision';
 
-const PACIFICOS = new Set(['mula', 'campesino', 'sanador']);
+const PACIFICOS = new Set(['mula', 'campesino', 'sanador', 'ariete']); // el ariete solo va contra la muralla
 export const enemigos = (a: Tropa, b: Tropa): boolean => a.bando !== b.bando;
 export const alcanceDe = (t: Tropa, extra = 1): number => TROPAS[t.tipo].alcance * (t.capa && TROPAS[t.tipo].alcance > 5 ? MURALLA.arribaAlcance : 1) * extra + 0.8;
 

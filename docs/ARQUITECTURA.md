@@ -58,6 +58,7 @@ src/
     mundo.ts  ordenes.ts  eventos.ts  paso.ts  azar.ts      ya creados
     crear.ts               mundo inicial a partir del mapa
     aplicar.ts             comprueba y reparte cada orden
+    obras.ts               mejorar y reparar la muralla (R4)
     vecinos.ts             índice espacial
     nav/  rejilla.ts  campo.ts  capas.ts  cambios.ts        suelo, adarve, puertas y brechas
     sistemas/

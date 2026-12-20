@@ -12,6 +12,7 @@ import { crearMundo, tropasIniciales } from '../sim/crear';
 import { aplicar } from '../sim/aplicar';
 import { Ciudades } from '../render/ciudad/ciudades';
 import { Soldados } from '../render/tropas/soldados';
+import { Flechas } from '../render/efectos/flechas';
 import type { Modelos } from '../render/tropas/modelos';
 import type { Mundo } from '../sim/mundo';
 import type { OrdenDada } from '../sim/ordenes';
@@ -19,7 +20,7 @@ import { darPaso } from '../sim/paso';
 import { escucharGestos } from '../ui/entrada/gestos';
 import { iniciarBucle, type Reloj } from './bucle';
 
-export interface Partida { mapa: Mapa; mundo: Mundo; dibujo: Dibujo; camara: ControlCamara; niebla: TexturaNiebla; ciudades: Ciudades; soldados: Soldados; reloj: Reloj; ordenes: OrdenDada[]; jugador: 0 | 1 }
+export interface Partida { mapa: Mapa; mundo: Mundo; dibujo: Dibujo; camara: ControlCamara; niebla: TexturaNiebla; ciudades: Ciudades; soldados: Soldados; flechas: Flechas; reloj: Reloj; ordenes: OrdenDada[]; jugador: 0 | 1 }
 
 /** Une el mundo, el dibujo y la entrada. */
 export function iniciarPartida(mapa: Mapa, modelos: Modelos, lienzo: HTMLCanvasElement, jugador: 0 | 1 = 0): Partida {
@@ -30,8 +31,8 @@ export function iniciarPartida(mapa: Mapa, modelos: Modelos, lienzo: HTMLCanvasE
   const suelo = new THREE.Mesh(mallaTerreno(mapa.terreno), materialTerreno());
   suelo.receiveShadow = true;
   escena.add(suelo, mallaAgua(mapa.terreno), crearArboles(mapa.terreno, mapa.arboles));
-  const niebla = new TexturaNiebla(), ciudades = new Ciudades(mundo, jugador), soldados = new Soldados(modelos);
-  escena.add(ciudades.grupo, soldados.grupo);
+  const niebla = new TexturaNiebla(), ciudades = new Ciudades(mundo, jugador), soldados = new Soldados(modelos), flechas = new Flechas();
+  escena.add(ciudades.grupo, soldados.grupo, flechas.malla);
   const [cx, cz] = mapa.inicios[jugador]!;
   const camara = controlCamara(dibujo.camara, mapa.terreno, { x: cx, z: cz + 10, distancia: 150, giro: 0 });
   escucharGestos(lienzo, {
@@ -40,13 +41,13 @@ export function iniciarPartida(mapa: Mapa, modelos: Modelos, lienzo: HTMLCanvasE
     tocar: () => {},
   });
   const reloj: Reloj = { velocidad: 1, pausa: false }, ordenes: OrdenDada[] = [];
-  const p: Partida = { mapa, mundo, dibujo, camara, niebla, ciudades, soldados, reloj, ordenes, jugador };
+  const p: Partida = { mapa, mundo, dibujo, camara, niebla, ciudades, soldados, flechas, reloj, ordenes, jugador };
   const refrescar = (): void => { niebla.actualizar(mundo.vision[jugador]!); ciudades.actualizar(mundo.vision[jugador]!); };
   darPaso(mundo, [], aplicar);
   refrescar();
   iniciarBucle(reloj, () => {
-    darPaso(mundo, ordenes.splice(0), aplicar);
+    flechas.anadir(mundo, darPaso(mundo, ordenes.splice(0), aplicar), performance.now() / 1000);
     if (mundo.paso % 5 === 0) refrescar();
-  }, () => { soldados.actualizar(mundo, jugador, dibujo.camara, performance.now() / 1000); dibujo.render.render(escena, dibujo.camara); });
+  }, () => { const t = performance.now() / 1000; soldados.actualizar(mundo, jugador, dibujo.camara, t); flechas.actualizar(t); dibujo.render.render(escena, dibujo.camara); });
   return p;
 }

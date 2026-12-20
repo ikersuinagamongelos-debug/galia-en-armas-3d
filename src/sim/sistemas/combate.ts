@@ -50,7 +50,7 @@ function golpear(m: Mundo, a: Tropa, d: Tropa, ev: Evento[]): void {
 export function combate(m: Mundo, ev: Evento[]): void {
   for (const a of m.tropas.values()) {
     if (a.recarga > 0) a.recarga--;
-    if (!a.objetivo || a.dentro || a.vida <= 0) continue;
+    if (!a.objetivo || a.dentro || a.vida <= 0 || m.nav.piezas.has(a.objetivo)) continue; // contra la muralla: sistemas/asedio.ts
     const d = m.tropas.get(a.objetivo);
     if (!d || !enemigos(a, d) || d.dentro) {
       a.objetivo = 0;
