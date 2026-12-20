@@ -19,7 +19,7 @@ class Kit:
         r = bmesh.ops.create_cube(s.bm, size=1)
         vs = r['verts']
         bmesh.ops.transform(s.bm, verts=vs, matrix=Matrix.Translation(c) @ Matrix.Rotation(giro, 4, 'Z') @ Matrix.Diagonal((*tam, 1)))
-        caras = list({f for v in vs for f in v.link_faces})
+        caras = s._mat(list({f for v in vs for f in v.link_faces}), mat)   # antes del bisel: las caras nuevas lo heredan
         if bisel:
             aristas = list({e for f in caras for e in f.edges})
             res = bmesh.ops.bevel(s.bm, geom=aristas + vs, offset=bisel, segments=1, affect='EDGES', profile=.5)
@@ -27,10 +27,12 @@ class Kit:
             caras = [f for f in caras if f.is_valid]
         return s._mat(caras, mat)
 
-    def prisma(s, perfil, y0, y1, mat, mat_canto=None):
-        """Extruye un perfil (x, z) cerrado, sin agujeros, de y0 a y1. Sirve para arcos y frontones."""
-        a = [s.bm.verts.new((x, y0, z)) for x, z in perfil]
-        b = [s.bm.verts.new((x, y1, z)) for x, z in perfil]
+    def prisma(s, perfil, y0, y1, mat, mat_canto=None, eje='y'):
+        """Extruye un perfil (x, z) cerrado, sin agujeros, de y0 a y1. Sirve para arcos y frontones.
+        Con eje='x' el perfil es (y, z) y se extruye de x=y0 a x=y1 (taludes, tejados a dos aguas)."""
+        p = (lambda u, v, w: (v, u, w)) if eje == 'x' else (lambda u, v, w: (u, v, w))
+        a = [s.bm.verts.new(p(x, y0, z)) for x, z in perfil]
+        b = [s.bm.verts.new(p(x, y1, z)) for x, z in perfil]
         n = len(perfil)
         caras = [s.bm.faces.new(list(reversed(a))), s.bm.faces.new(b)]
         cantos = [s.bm.faces.new((a[i], a[(i + 1) % n], b[(i + 1) % n], b[i])) for i in range(n)]
@@ -41,9 +43,10 @@ class Kit:
         """Bloque de cuatro esquinas en el plano XZ (dovelas del arco)."""
         return s.prisma([p0, p1, p2, p3], y0, y1, mat)
 
-    def cilindro(s, p0, p1, r, mat, seg=10):
+    def cilindro(s, p0, p1, r, mat, seg=10, r2=None):
+        """Cilindro de p0 a p1. Con r2 distinto es un cono (r2=0: punta de estaca)."""
         p0, p1 = Vector(p0), Vector(p1); d = p1 - p0
-        vs = bmesh.ops.create_cone(s.bm, cap_ends=True, segments=seg, radius1=r, radius2=r, depth=d.length)['verts']
+        vs = bmesh.ops.create_cone(s.bm, cap_ends=True, segments=seg, radius1=r, radius2=r if r2 is None else r2, depth=d.length)['verts']
         z = d.normalized(); x = Vector((1, 0, 0)) if abs(z.x) < .9 else Vector((0, 1, 0)); y = z.cross(x).normalized(); x = y.cross(z)
         m = Matrix((x, y, z)).transposed().to_4x4(); m.translation = (p0 + p1) / 2
         bmesh.ops.transform(s.bm, verts=vs, matrix=m)

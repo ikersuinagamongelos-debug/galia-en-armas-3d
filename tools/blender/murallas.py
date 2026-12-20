@@ -93,7 +93,7 @@ def roma_puerta(col, x=0):
             k.cuña(p(a0, r), p(a1, r), p(a1, r + ext), p(a0, r + ext), min(y0, y1), max(y0, y1), 'piedra_lisa')
         for cx in (-r - .45, r + .45): k.caja((cx, cara * (DP / 2 + .07), AR - .2), (.9, .14, .4), 'piedra_lisa', .03)  # impostas
     for cx in (-r + .06, r - .06): k.caja((cx, -DP / 2 + .9, (AR + r) / 2), (.16, .2, AR + r), 'hierro')  # ranuras del rastrillo
-    for z in (H - .15, HP - .15): k.caja((0, 0, z), (LP, DP + .3, .3), 'piedra_lisa', .05)
+    for z in (H - .15, HP - .15): k.caja((0, 0, z), (LP + .3, DP + .3, .3), 'piedra_lisa', .05)  # da la vuelta al lateral
     k.caja((0, 0, HP + .05), (LP, DP - .2, .1), 'enlosado')
     for cara in (-1, 1):  # galería alta: dos ventanas de arco por cara
         for cx in (-2.2, 2.2):

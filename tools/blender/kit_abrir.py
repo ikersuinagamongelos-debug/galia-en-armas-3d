@@ -1,52 +1,54 @@
-"""Para abrir en TU Blender (pestaña Scripting → Abrir → este archivo → Ejecutar).
-Crea las piezas del kit en la escena abierta: 'Roma · piezas' (sueltas, marcadas como asset) y 'Roma · montaje'.
-Necesita kit.py y murallas.py en la misma carpeta. Se puede ejecutar otra vez: borra y rehace sus colecciones."""
+"""Para TU Blender: crea las piezas del kit en la escena que tengas abierta.
+Uso: pega en Scripting el archivo único que hace `juntar.py` y pulsa Ejecutar; o abre este archivo
+(con kit.py, murallas.py y murallas_galia.py al lado). Se puede repetir: borra y rehace solo sus colecciones."""
 import bpy, os, sys, importlib
 
-def _carpeta():
+if not globals().get('KIT_JUNTO'):   # en el archivo único los módulos ya vienen cargados
     try:
-        ruta = bpy.context.space_data.text.filepath
-        if ruta: return os.path.dirname(bpy.path.abspath(ruta))
+        CARPETA = os.path.dirname(bpy.path.abspath(bpy.context.space_data.text.filepath))
     except AttributeError:
-        pass
-    return os.path.dirname(os.path.abspath(__file__))
+        CARPETA = os.path.dirname(os.path.abspath(__file__))
+    if CARPETA not in sys.path: sys.path.insert(0, CARPETA)
+    import kit, murallas, murallas_galia
+    for mod in (kit, murallas, murallas_galia): importlib.reload(mod)
+import murallas as R, murallas_galia as G
 
-CARPETA = _carpeta()
-if CARPETA not in sys.path: sys.path.insert(0, CARPETA)
-import kit, murallas
-importlib.reload(kit); importlib.reload(murallas)
-M = murallas
-
-def limpiar(*nombres):
+def limpiar(nombres, prefijos=('roma_', 'galia_')):
     for nombre in nombres:
         vieja = bpy.data.collections.get(nombre)
         if not vieja: continue
         for o in list(vieja.objects): bpy.data.objects.remove(o, do_unlink=True)
         bpy.data.collections.remove(vieja)
-    for m in [m for m in bpy.data.meshes if m.users == 0 and m.name.startswith('roma_')]: bpy.data.meshes.remove(m)
+    for m in [m for m in bpy.data.meshes if m.users == 0 and m.name.startswith(prefijos)]: bpy.data.meshes.remove(m)
 
-def coleccion(nombre):
-    c = bpy.data.collections.new(nombre); bpy.context.scene.collection.children.link(c); return c
+def coleccion(nombre, padre=None):
+    c = bpy.data.collections.new(nombre); (padre or bpy.context.scene.collection).children.link(c); return c
 
-limpiar('Roma · piezas', 'Roma · montaje')
+def cultura(nombre, hacer, montaje, y0):
+    """hacer: funciones de pieza. montaje: (índice de pieza, x, y, escala x, giro z, z) de cada copia."""
+    raiz = coleccion(f'Kit · {nombre}')
+    piezas, mon = coleccion(f'{nombre} · piezas', raiz), coleccion(f'{nombre} · montaje', raiz)
+    obs = []
+    for i, f in enumerate(hacer):
+        o = f(piezas, i * 12.0); o.location.y = y0; obs.append(o)
+        o.asset_mark()
+        for etiqueta in (nombre.lower(), 'muralla'): o.asset_data.tags.new(etiqueta, skip_if_exists=True)
+    for i, x, y, sx, rz, z in montaje:   # copias enlazadas: comparten malla; sirven para ver que encajan
+        c = obs[i].copy(); c.location = (x, y0 + 30 + y, z); c.scale.x = sx; c.rotation_euler.z = rz; mon.objects.link(c)
+    for o in obs: print(o.name, sum(len(p.vertices) - 2 for p in o.data.polygons), 'triángulos')
+    return obs, piezas, mon
 
-piezas = coleccion('Roma · piezas')
-obs = [M.roma_tramo(piezas, 0), M.roma_torre(piezas, 10), M.roma_torre(piezas, 20, True),
-       M.roma_puerta(piezas, 33), M.roma_rastrillo(piezas, 45), M.roma_hoja(piezas, 52)]
-for o in obs:
-    o.asset_mark()
-    for etiqueta in ('roma', 'muralla'): o.asset_data.tags.new(etiqueta, skip_if_exists=True)
+def fila(torre, tramo, puerta, extra, ancho_puerta):
+    """torre, tramo, tramo, torre, puerta, torre, tramo, torre. extra(x) da lo que va con la puerta."""
+    m, x = [(torre, 0, 0, 1, 0, 0)], 0
+    for paso, pieza in ((6.5, tramo), (6, tramo), (6.5, torre), (3.5 + ancho_puerta / 2, puerta),
+                        (ancho_puerta / 2 + 3.5, torre), (6.5, tramo), (6.5, torre)):
+        x += paso; m.append((pieza, x, 0, 1, 0, 0))
+        if pieza == puerta: m += extra(x)
+    return m
 
-# Montaje de prueba: copias enlazadas (comparten malla), para ver que encajan
-mon = coleccion('Roma · montaje')
-def copia(ob, x, y=0, sx=1, rz=0, z=0):
-    c = ob.copy(); c.location = (x, y, z); c.scale.x = sx; c.rotation_euler.z = rz; mon.objects.link(c); return c
-tramo, torre, torreT, puerta, rast, hoja = obs
-Y = 30; x = 0
-copia(torre, x, Y); x += 6.5; copia(tramo, x, Y); x += 6; copia(tramo, x, Y); x += 6.5; copia(torreT, x, Y)
-x += 8.5; copia(puerta, x, Y); copia(rast, x, Y - M.DP / 2 + .9, z=2.2)
-copia(hoja, x - 2.5, Y + .9, rz=-1.2); copia(hoja, x + 2.5, Y + .9, sx=-1, rz=1.2)
-x += 8.5; copia(torreT, x, Y); x += 6.5; copia(tramo, x, Y); x += 6.5; copia(torre, x, Y)
-
-for o in obs:
-    print(o.name, sum(len(p.vertices) - 2 for p in o.data.polygons), 'triángulos')
+limpiar(['Kit · Roma', 'Roma · piezas', 'Roma · montaje', 'Kit · Galia', 'Galia · piezas', 'Galia · montaje'])
+ROMA = cultura('Roma', [R.roma_tramo, R.roma_torre, lambda c, x: R.roma_torre(c, x, True), R.roma_puerta, R.roma_rastrillo, R.roma_hoja],
+               fila(1, 0, 3, lambda x: [(4, x, -R.DP / 2 + .9, 1, 0, 2.2), (5, x - 2.5, .9, 1, -1.2, 0), (5, x + 2.5, .9, -1, 1.2, 0)], R.LP), 0)
+GALIA = cultura('Galia', [G.galia_tramo, G.galia_torre, G.galia_puerta, G.galia_hoja],
+                fila(1, 0, 2, lambda x: [(3, x - G.AP / 2, .2, 1, -1.3, 0), (3, x + G.AP / 2, .2, -1, 1.3, 0)], G.LP), 80)
