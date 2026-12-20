@@ -12,3 +12,17 @@ Si existe `public/models/override/roma.glb` (o `galos.glb`), el juego carga ese 
 - **Animaciones** (acciones en pistas NLA, a 30 fotogramas por segundo): `quieto`, `andar`, `correr`, `espada`, `hacha`, `lanza`, `arco`, `caer`. Las de paso y golpe deben repetirse sin salto.
 - **Color:** atributo de color por vértice RGBA. La A dice el material: 0 tela o piel, 0,5 tela que se tiñe del color del bando (pon ahí un gris claro), 1 metal. No hace falta textura.
 - **Exportar:** glTF binario con vertex colors activos y animación en modo NLA; después `npx @gltf-transform/cli@4 meshopt entrada.glb salida.glb --quantization-volume scene`.
+
+# Modelos de edificios
+
+Los genera `tools/blender/edificios.py` (`.venv/bin/python tools/blender/edificios.py`). Salen en `public/models/edificios.glb` y una lámina en `capturas/edificios.png`.
+
+- **Mallas:** `roma_<tipo>` y `galo_<tipo>`, con `tipo` uno de `foro`, `cuartel`, `establo`, `herreria`, `arena`, `templo`, `taberna`, `taller`, `casa`. Si falta una, el juego dibuja ese edificio con cajas.
+- **Escala y orientación:** 1 unidad = 1 metro, centro en el origen, puerta hacia -Y en Blender (+Z en glTF). La planta debe caber en el ancho y fondo de `src/data/edificios.ts`, que es lo que bloquea el paso.
+- **Color:** atributo de color por vértice (con la oclusión ya horneada). Sin texturas. Nada de esqueleto.
+- **Exportar:** glTF binario con vertex colors, y después `npx @gltf-transform/cli@4 meshopt`.
+- Un edificio roto se dibuja con el mismo modelo, más bajo y oscuro.
+
+# Caballos y arietes
+
+No salen de Blender: se hacen con piezas de Three.js en `src/render/tropas/monturas.ts` (cuerpo, cuatro patas que se mueven al trote; cobertizo con ruedas y tronco que golpea). El jinete es el modelo `elite` de cada bando, quieto, sentado encima. Para cambiarlos, se cambian las medidas y colores de ese archivo.
