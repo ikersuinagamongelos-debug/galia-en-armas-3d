@@ -53,7 +53,7 @@ Cómo funciona el modo estrategia de Imperivm, explicado con palabras propias a 
 
 **A14. Neutrales y ruinas.** Campamentos germanos que defienden su zona y dan recompensa. Ruinas que un héroe con nivel suficiente puede explorar para conseguir un objeto.
 
-**A15. Final de partida.** Gana quien elimina a los demás: sin ciudades y sin héroes, se pierde.
+**A15. Final de partida.** Gana quien elimina a los demás: sin ciudades y sin héroes, se pierde. Un bando sin ciudades no tiene dónde esconderse: sus tropas se ven siempre.
 
 **A16. Órdenes.** Mover, atacar, capturar, aguantar la posición, patrullar, entrar en edificio, subir a la muralla, retirarse y explorar.
 

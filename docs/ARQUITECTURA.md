@@ -49,7 +49,7 @@ src/
     seleccion.ts           qué hay bajo el dedo (tropa, muralla, edificio, suelo)
   data/
     tropas.ts  edificios.ts  muralla.ts  bandos.ts  formaciones.ts
-    economia.ts  dificultad.ts  textos.ts
+    economia.ts  ia.ts (dificultad)  textos.ts
   gen/
     mapa.ts                llama a las fases en orden
     relieve.ts  erosion.ts  rios.ts  canones.ts  bosques.ts  caminos.ts
@@ -68,7 +68,8 @@ src/
       racion.ts  produccion.ts  poblacion.ts  mulas.ts  reclutar.ts  mejoras.ts
       captura.ts  experiencia.ts  heroes.ts  formacion.ts  curar.ts
       defensas.ts  asedio.ts  escalas.ts  vision.ts  neutrales.ts  victoria.ts
-    ia/  cerebro.ts  explorar.ts  economia.ts  ejercito.ts  defender.ts  asediar.ts
+    ia/  cerebro.ts (reparte tropas, explora, defiende)  conocer.ts (lo que sabe)  estado.ts (memoria y dificultad)
+         economia.ts (reclutas, mulas, taberna)  ejercito.ts (crecer, reunir, marchar, asedio, tomar)
   render/
     escena.ts  camara.ts  luz.ts  calidad.ts  recursos.ts
     terreno/  malla.ts  material.ts      agua/  rio.ts

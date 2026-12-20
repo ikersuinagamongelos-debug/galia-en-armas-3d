@@ -5,7 +5,7 @@ import { NN, Paso } from './rejilla';
 
 const COSTE = [0, 1, 2.5, 1.5]; // por tipo de Paso
 const VEC = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]] as const;
-const MAX_CAMPOS = 60;
+const MAX_CAMPOS = 120;
 
 /** Celda pisable más cercana a otra (si la pedida es agua, muro o edificio). */
 export function celdaPisable(m: Mundo, b: Bando, c: number): number {
@@ -19,7 +19,7 @@ export function celdaPisable(m: Mundo, b: Bando, c: number): number {
   return c;
 }
 
-/** Campo de rutas: coste para llegar a la meta desde cada celda. Se guardan los 60 últimos. */
+/** Campo de rutas: coste para llegar a la meta desde cada celda. Se guardan los 120 últimos. */
 export function campo(m: Mundo, b: Bando, meta: number): Float32Array {
   const clave = `${b}:${meta}`, guardado = m.nav.campos.get(clave);
   if (guardado) { m.nav.campos.delete(clave); m.nav.campos.set(clave, guardado); return guardado; }

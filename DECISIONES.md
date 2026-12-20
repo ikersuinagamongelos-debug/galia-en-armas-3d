@@ -53,3 +53,10 @@
 | 2026-12-20 | Edificios: un modelo por tipo y estilo (romano/galo) en `edificios.glb`, juntados en una malla por lugar; si el GLB no carga, cajas por código | Un dibujo por ciudad como antes; el juego no se rompe sin el archivo |
 | 2026-12-20 | El estilo de los edificios sale del dueño del lugar al abrir la partida | Al cargar una partida guardada, una ciudad conquistada cambia de estilo; se acepta |
 | 2026-12-20 | Edificio destruido: el mismo modelo bajo (30 %) y oscuro | Se ve de lejos sin otro modelo |
+| 2026-12-20 | La visión desde cada punto se guarda (por terreno y casilla de 4 m) en una memoria fuera del mundo | El terreno no cambia; la simulación va 30 veces más rápida. Es memoria, no estado: la partida se repite igual |
+| 2026-12-20 | Movimiento: recto si el camino está libre a menos de 24 m; de lejos, el campo de rutas va a un bloque de 8 m | Un ejército comparte un solo campo de rutas; antes cada soldado pedía el suyo y la simulación se ahogaba |
+| 2026-12-20 | La IA conoce dónde están los lugares (el mapa), pero solo ve las tropas a su vista | Como el jugador con el mapa; sin eso no encontraba ciudades y no atacaba |
+| 2026-12-20 | Un bando sin ciudades se ve entero (A15) | Las partidas acaban: un héroe solo no se esconde para siempre. Vale igual para el jugador |
+| 2026-12-20 | La IA vive fuera del mundo (`EstadoIA`) y da órdenes como el jugador; la dificultad cambia los ingresos y se guarda en `mejoras[bando].ingresos` | Al cargar una partida, la dificultad sale de ahí y la IA vuelve a empezar desde 'reunir' |
+| 2026-12-20 | `npm test` juega una sola partida IA contra IA; las 10 por dificultad van con `npm run ia` | Cada partida tarda 30-60 s: 30 partidas no caben en cada revisión |
+| 2026-12-20 | Sin IA en las escenas `?prueba`, ni con `?ia=0` | Las escenas de prueba controlan las tropas a mano |

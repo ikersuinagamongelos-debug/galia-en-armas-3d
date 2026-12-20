@@ -3,8 +3,22 @@ import type { Evento } from '../eventos';
 import { PASO, type Mundo, type Tropa } from '../mundo';
 import { campo, celdaPisable, siguiente } from '../nav/campo';
 import { celdaDe, CELDA, NN, Paso } from '../nav/rejilla';
+import { pasable } from '../nav/cambios';
 
-const LLEGA = 0.6;
+const LLEGA = 0.6, CERCA = 24, LEJOS = 30, BLOQUE = 4;
+
+/** ¿Se va en línea recta de un punto a otro sin pisar agua, muro ni edificio? */
+function libre(m: Mundo, b: Tropa['bando'], ax: number, az: number, bx: number, bz: number): boolean {
+  const d = Math.hypot(bx - ax, bz - az), n = Math.ceil(d);
+  for (let k = 1; k <= n; k++) if (!pasable(m, b, celdaDe(ax + ((bx - ax) * k) / n, az + ((bz - az) * k) / n))) return false;
+  return true;
+}
+
+/** Meta gruesa para ir lejos: el centro de un bloque de 8 m. Así todo un ejército comparte el mismo campo de rutas. */
+function gruesa(m: Mundo, b: Tropa['bando'], x: number, z: number): number {
+  const i = Math.floor(x / CELDA / BLOQUE) * BLOQUE + BLOQUE / 2, j = Math.floor(z / CELDA / BLOQUE) * BLOQUE + BLOQUE / 2;
+  return celdaPisable(m, b, Math.min(NN - 1, j) * NN + Math.min(NN - 1, i));
+}
 
 /** Avanza en línea recta hacia (x, z). Devuelve true al llegar. */
 function recto(t: Tropa, x: number, z: number, v: number): boolean {
@@ -26,9 +40,13 @@ export function movimiento(m: Mundo, _ev: Evento[]): void {
     if (t.capa === 0 && m.terreno.paso[celda] === Paso.Bosque && t.tipo === 'caballeria') v *= 0.55;
     let llego = false;
     if (t.capa === 0 && capa === 0) {
-      const meta = celdaPisable(m, t.bando, celdaDe(x, z)), d = campo(m, t.bando, meta);
-      if (meta !== celdaDe(x, z)) { t.ruta[0] = (meta % NN) * CELDA + 1; t.ruta[1] = ((meta / NN) | 0) * CELDA + 1; continue; } // la meta cae en muro o edificio: se va a su borde
-      if (celda === meta || Math.hypot(x - t.x, z - t.z) < LLEGA) llego = recto(t, x, z, v) || Math.hypot(x - t.x, z - t.z) < LLEGA;
+      const fina = celdaPisable(m, t.bando, celdaDe(x, z)), dist = Math.hypot(x - t.x, z - t.z);
+      if (fina !== celdaDe(x, z)) { t.ruta[0] = (fina % NN) * CELDA + 1; t.ruta[1] = ((fina / NN) | 0) * CELDA + 1; continue; } // la meta cae en muro o edificio: se va a su borde
+      let meta = fina, d: Float32Array | null = null;
+      if (dist > LEJOS) { meta = gruesa(m, t.bando, x, z); d = campo(m, t.bando, meta); if (d[celda] === Infinity) meta = fina; }
+      if (meta === fina) d = dist < CERCA && libre(m, t.bando, t.x, t.z, x, z) ? null : campo(m, t.bando, meta);
+      if (!d || celda === fina || dist < LLEGA) llego = recto(t, x, z, v) || Math.hypot(x - t.x, z - t.z) < LLEGA;
+      else if (celda === meta) recto(t, x, z, v);
       else if (d[celda] === Infinity) {
         const fuera = celdaPisable(m, t.bando, celda); // pisa una celda cerrada (escalera, puerta que se cierra): sale a la más cercana
         if (fuera !== celda && d[fuera] !== Infinity) recto(t, (fuera % NN) * CELDA + 1, ((fuera / NN) | 0) * CELDA + 1, v);

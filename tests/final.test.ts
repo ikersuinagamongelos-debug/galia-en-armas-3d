@@ -10,6 +10,7 @@ import { correr, mundoPequeno } from './ayuda';
 
 test('A10 lo explorado que ya no se ve queda sin tropas enemigas; lo visible sí las enseña', () => {
   const m = mundoPequeno(), mia = nuevaTropa(m, 'infanteria', 0, 300, 300), suya = nuevaTropa(m, 'infanteria', 1, 315, 300);
+  nuevoLugar(m, 'ciudad', 'Suya', 1, 470, 470, 20); // con ciudad propia (sin ciudades se ve siempre, A15)
   suya.postura = mia.postura = 'aguantar';
   correr(m, 0.3);
   expect(seVe(m, 0, suya)).toBe(true);
@@ -54,6 +55,14 @@ test('A14 el campamento germano se defiende, no persigue lejos y al vaciarlo da 
   aplicar(m, { bando: 0, orden: { tipo: 'entrar', tropas: [h.id], objetivo: r.id } });
   correr(m, 10);
   expect(h.objeto).toBe('amuleto');
+});
+
+test('A15 un bando sin ciudades se ve aunque esté lejos', () => {
+  const m = mundoPequeno(), suya = nuevaTropa(m, 'heroe', 1, 450, 450);
+  correr(m, 0.3);
+  expect(seVe(m, 0, suya)).toBe(true);
+  nuevoLugar(m, 'ciudad', 'Suya', 1, 470, 470, 20);
+  expect(seVe(m, 0, suya)).toBe(false);
 });
 
 test('A15 pierde quien se queda sin ciudades y sin héroes', () => {

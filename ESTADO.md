@@ -1,11 +1,11 @@
 # Estado
 
 - **Inicio de las 6 horas:** 2026-12-20 00:00 UTC (fin previsto 06:00 UTC)
-- **Bloque actual:** 6
+- **Bloque actual:** 7
 - **Funciona:** terreno procedural con ríos, vados, cañón y bosques (50 semillas válidas), cámara táctil, agua básica, las dos nieblas dentro de los materiales (`?prueba=niebla`, `?prueba=todo`), soldados romanos y galos animados en el juego, con 8 tipos, 3 niveles de detalle y animación según lo que hacen (`?prueba=multitud`, `?prueba=multitud&lamina=roma`, `?prueba=tropas`), ciudades de colina, meandro, cañón y llano con murallas en escalón, torres, puertas, escaleras y 9 tipos de edificio con modelo romano y galo de Blender (`?prueba=ciudad0`..`ciudad3`), rutas por campos con puertas y adarve con escaleras, todas las mecánicas A1-A16 en `src/sim` con su prueba y una partida simulada de 10 minutos, asedio con ariete, escalas, brechas, torres que disparan, mejora y reparación de muralla, y una ciudad conquistada de principio a fin en `tests/asedio.test.ts` (`?prueba=asedio` para verlo)
 - **Funciona también:** interfaz táctil en horizontal (barra, retratos de héroes, minimapa, órdenes, panel de cada edificio, panel de muralla, mulas y rutas, menú de inicio y de pausa, consejos, guardado automático); `npm run toques` recluta, saca una mula, sube un arquero a la muralla y mejora un tramo solo con toques
 - **Falta:** caballería a caballo y ariete con modelo propio, que los defensores tiren las escalas, IA, sonido, caminos y puentes, foso
-- **Siguiente paso:** `plan/bloque-7.md` (IA)
+- **Siguiente paso:** bloque 7: afinar la IA hasta que `npm run ia` pase (partidas de 10 a 40 min, 30-70 % por bando); después `plan/bloque-8.md`
 
 ## Registro
 | Hora | Bloque | Qué se ha hecho | Qué queda |
@@ -18,3 +18,4 @@
 | 01:20 | 5 | Ariete, brechas, torres y puestos que disparan, mejorar y reparar muralla, flechas dibujadas, 5 pruebas de asedio con la conquista completa | Escalas hechas después (01:26). El ariete se ve como una mula; los defensores no tiran escalas |
 | 01:42 | 6 | Interfaz táctil completa, paneles, mulas, mejoras por pieza, herrería y taberna, guardado, menú, consejos, prueba con toques | Modelos de los 9 edificios |
 | 01:55 | 6 | 18 modelos de edificios (9 romanos, 9 galos) con `tools/blender/edificios.py`, cargados en el juego | — |
+| 02:50 | 7 | IA en `src/sim/ia` (economía, mulas, guarnición, explorador, asedio con ariete y escalas, retirada), dificultad en el menú, simulación 30 veces más rápida | Muchas partidas IA contra IA aún llegan a 40 min sin ganador |

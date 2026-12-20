@@ -61,5 +61,6 @@ svg{flex:none}
 .menu{position:fixed;inset:0;z-index:20;background:#120c09d0;display:grid;place-items:center}
 .menu .tarjeta{width:min(360px,80vw);background:#2a1b12;border:1px solid var(--borde);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
 .menu h1{margin:0 0 6px;font-size:26px;text-align:center;color:var(--oro);letter-spacing:.02em}
+.menu .dificultad .boton{flex:1}
 .menu.inicio{background:radial-gradient(circle at 50% 30%,#4a3020,#140d09)}
 @media (max-height:400px){.heroes{gap:4px}.retrato{width:46px;height:46px}.minimapa{width:96px;height:96px}}

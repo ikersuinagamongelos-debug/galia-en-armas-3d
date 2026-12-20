@@ -23,7 +23,7 @@ export const TEXTOS = {
     hechizo: 'Toca dónde lanzar el hechizo',
   } as Record<string, string>,
   // Menú
-  titulo: 'Galia en armas', nueva: 'Nueva partida', continuar: 'Continuar', roma: 'Jugar con Roma', galos: 'Jugar con los galos',
+  titulo: 'Galia en armas', nueva: 'Nueva partida', continuar: 'Continuar', roma: 'Jugar con Roma', galos: 'Jugar con los galos', facil: 'Fácil', normal: 'Normal', dificil: 'Difícil',
   semilla: 'Mapa', guardar: 'Guardar', guardado: 'Partida guardada', sinGuardar: 'No se ha podido guardar', volver: 'Volver al juego', salir: 'Salir al menú',
   ganas: '¡Victoria!', pierdes: 'Derrota', otra: 'Otra partida',
 };

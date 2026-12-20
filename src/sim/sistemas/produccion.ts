@@ -7,7 +7,8 @@ export function produccion(m: Mundo, _ev: Evento[]): void {
   if (m.paso % ECONOMIA.cadaProduccion !== 0) return;
   for (const l of m.lugares) {
     if (l.bando === 2) continue;
-    const parte = Math.floor(l.poblacion / 10) * ECONOMIA.porDiezHabitantes;
+    const extra = 1 + (m.mejoras[l.bando]?.ingresos ?? 0); // dificultad de la IA
+    const parte = Math.round(Math.floor(l.poblacion / 10) * ECONOMIA.porDiezHabitantes * extra);
     if (l.tipo === 'aldea') l.comida += parte;
     else if (l.tipo === 'ciudad') l.oro += parte;
     else if (l.tipo === 'puesto' && l.emplazamiento === 'piedra') l.oro += PUESTOS.oroPiedra;

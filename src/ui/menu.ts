@@ -1,3 +1,4 @@
+import { DIFICULTADES, type Dificultad } from '../data/ia';
 import { TEXTOS } from '../data/textos';
 import { boton, el } from './dom';
 import { ICONOS } from './iconos';
@@ -8,13 +9,18 @@ function pantallaCompleta(): void {
   document.documentElement.requestFullscreen?.().then(() => o.lock?.('landscape')).catch(() => { /* no lo permite: da igual */ });
 }
 
-/** Menú de inicio: nueva partida con Roma o con los galos, o seguir la guardada. Devuelve la elección. */
-export function menuInicio(raiz: HTMLElement, hayGuardada: boolean): Promise<{ jugador: 0 | 1; seguir: boolean }> {
+/** Menú de inicio: dificultad, nueva partida con Roma o con los galos, o seguir la guardada. Devuelve la elección. */
+export function menuInicio(raiz: HTMLElement, hayGuardada: boolean): Promise<{ jugador: 0 | 1; seguir: boolean; dificultad: Dificultad }> {
   return new Promise((listo) => {
     const caja = el('div', 'menu inicio'), dentro = el('div', 'tarjeta');
     dentro.append(el('h1', '', TEXTOS.titulo));
-    const elegir = (jugador: 0 | 1, seguir: boolean): void => { pantallaCompleta(); caja.remove(); listo({ jugador, seguir }); };
+    let dificultad: Dificultad = 'normal';
+    const elegir = (jugador: 0 | 1, seguir: boolean): void => { pantallaCompleta(); caja.remove(); listo({ jugador, seguir, dificultad }); };
+    const fila = el('div', 'fila dificultad');
+    const botones = DIFICULTADES.map((d) => boton(TEXTOS[d], () => { dificultad = d; botones.forEach((b, k) => b.classList.toggle('marcado', DIFICULTADES[k] === d)); }, { clase: d === 'normal' ? 'marcado' : '', nombre: `dificultad-${d}` }));
+    fila.append(...botones);
     if (hayGuardada) dentro.append(boton(TEXTOS.continuar, () => elegir(0, true), { icono: ICONOS.seguir, clase: 'grande', nombre: 'continuar' }));
+    dentro.append(fila);
     dentro.append(boton(TEXTOS.roma, () => elegir(0, false), { icono: ICONOS.escudo, clase: 'grande', nombre: 'nueva-roma' }));
     dentro.append(boton(TEXTOS.galos, () => elegir(1, false), { icono: ICONOS.casco, clase: 'grande', nombre: 'nueva-galos' }));
     caja.append(dentro);

@@ -34,7 +34,7 @@ export function irA(m: Mundo, ts: Tropa[], x: number, z: number, capa: 0 | 1, po
 }
 
 /** Celda sin explorar más cercana a la tropa: para la orden de explorar. */
-function sinExplorar(m: Mundo, t: Tropa): [number, number] | null {
+export function sinExplorar(m: Mundo, t: { x: number; z: number; id: number; bando: number }): [number, number] | null {
   const v = m.vision[t.bando]!, ci = Math.floor(t.x / CELDA), cj = Math.floor(t.z / CELDA);
   for (let r = 4; r < NN; r += 3) for (let a = 0; a < 32; a++) {
     const i = Math.round(ci + Math.cos((a / 32) * 6.283 + t.id) * r), j = Math.round(cj + Math.sin((a / 32) * 6.283 + t.id) * r);

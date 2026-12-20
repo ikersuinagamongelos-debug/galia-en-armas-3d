@@ -11,7 +11,8 @@
     "shot": "node tools/shots/shot.mjs",
     "revisar": "node tools/revisar.mjs",
     "todo": "npm run revisar && npm test && npm run build",
-    "toques": "node tools/shots/toques.mjs"
+    "toques": "node tools/shots/toques.mjs",
+    "ia": "IA_COMPLETA=facil vitest run tests/ia.test.ts & IA_COMPLETA=normal vitest run tests/ia.test.ts & IA_COMPLETA=dificil vitest run tests/ia.test.ts & wait"
   },
   "dependencies": {
     "simplex-noise": "^4.0.3",
