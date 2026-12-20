@@ -1,7 +1,7 @@
 /** Lo que la simulación cuenta hacia fuera en cada paso. render, ui y sonido lo leen; nunca al revés. */
 export type Evento =
   | { tipo: 'golpe' | 'muerte' | 'nivel' | 'cura'; tropa: number }
-  | { tipo: 'flecha'; desde: [number, number, number]; hasta: [number, number, number] }
+  | { tipo: 'flecha'; desde: [number, number, number]; hasta: [number, number, number] } // x, capa, z
   | { tipo: 'brecha' | 'danada' | 'mejorada'; pieza: number }
   | { tipo: 'reclutada'; tropa: number; lugar: number }
   | { tipo: 'capturado' | 'atacado'; lugar: number; por: number }

@@ -7,4 +7,4 @@ export const MAPA = {
   pendienteMax: Math.tan((38 * Math.PI) / 180), aguaMaxPisable: 0.6,
   arbolesMax: 3200, intentosSemilla: 20,
 };
-export const VISION = { tropa: 26, lugar: 40, ojo: 2, rayos: 96, pasoPorSegundo: 4, plusAltura: 0.5 };
+export const VISION = { tropa: 26, lugar: 40, ojo: 2, rayos: 96, pasoPorSegundo: 4, plusAltura: 0.5, bosque: 9 };

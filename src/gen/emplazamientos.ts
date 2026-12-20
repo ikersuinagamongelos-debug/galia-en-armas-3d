@@ -4,7 +4,7 @@ import type { Canon } from './canones';
 import type { Rio } from './rios';
 
 export type Emplazamiento = 'colina' | 'meandro' | 'canon' | 'llano';
-export interface Sitio { x: number; z: number; tipo: Emplazamiento; radio: number; bando: number; clase: 'ciudad' | 'aldea'; capital: boolean; eje: number }
+export interface Sitio { x: number; z: number; tipo: Emplazamiento; radio: number; bando: number; clase: 'ciudad' | 'aldea' | 'puesto' | 'campamento' | 'ruina'; capital: boolean; eje: number; subtipo?: string }
 
 interface Datos { h: Float32Array; paso: Uint8Array; rios: Rio[]; canon: Canon | null }
 const alt = (h: Float32Array, x: number, z: number): number => h[Math.round(Math.min(NA - 1, Math.max(0, z))) * NA + Math.round(Math.min(NA - 1, Math.max(0, x)))]!;
@@ -84,6 +84,12 @@ export function elegirSitios(d: Datos, inicios: [number, number][], r: () => num
   for (let k = 0; k < 4; k++) {
     const p = mejor((x, z) => lejos(x, z, 95), () => r(), CIUDAD.radioAldea);
     if (p) sitios.push({ x: p[0], z: p[1], tipo: 'llano', radio: CIUDAD.radioAldea, bando: 2, clase: 'aldea', capital: false, eje: 0 });
+  }
+  // Puestos avanzados, campamentos germanos y ruinas (A11, A14): sitios pequeños y repartidos.
+  const pequenos: [Sitio['clase'], string | undefined][] = [['puesto', 'piedra'], ['puesto', 'madera'], ['campamento', undefined], ['campamento', undefined], ['ruina', undefined]];
+  for (const [clase, subtipo] of pequenos) {
+    const p = mejor((x, z) => lejos(x, z, 70), () => r(), 10);
+    if (p) sitios.push({ x: p[0], z: p[1], tipo: 'llano', radio: 10, bando: 2, clase, capital: false, eje: 0, subtipo });
   }
   return sitios;
 }

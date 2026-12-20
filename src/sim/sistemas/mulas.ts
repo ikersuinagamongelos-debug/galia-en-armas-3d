@@ -11,7 +11,7 @@ export function enviarMula(m: Mundo, l: Lugar, hasta: Lugar | null, recurso: Rec
   l[recurso] -= cantidad;
   const t = nuevaTropa(m, 'mula', l.bando, l.x + 3, l.z + 3);
   t.carga = { recurso, cantidad }; t.casa = l.id; t.heroe = heroe;
-  if (hasta) { t.objetivo = hasta.id; t.ruta = [hasta.x, hasta.z, 0]; t.postura = 'mover'; }
+  if (hasta) { t.toma = hasta.id; t.ruta = [hasta.x, hasta.z, 0]; t.postura = 'mover'; }
   return '';
 }
 
@@ -38,7 +38,7 @@ export function mulas(m: Mundo, ev: Evento[]): void {
     });
     if (enemigo >= 0 && !escolta) {
       ev.push({ tipo: 'mulaPerdida', tropa: t.id });
-      t.bando = enemigo as 0 | 1 | 2; t.ruta = []; t.objetivo = 0; t.heroe = 0; t.casa = 0; t.postura = 'quieto';
+      t.bando = enemigo as 0 | 1 | 2; t.ruta = []; t.toma = 0; t.heroe = 0; t.casa = 0; t.postura = 'quieto';
       continue;
     }
     if (t.heroe) {
@@ -48,12 +48,12 @@ export function mulas(m: Mundo, ev: Evento[]): void {
       continue;
     }
     if (t.ruta.length) continue;
-    const destino = m.lugares.find((x) => x.id === t.objetivo);
+    const destino = m.lugares.find((x) => x.id === t.toma);
     if (destino && t.carga && t.carga.cantidad > 0 && Math.hypot(destino.x - t.x, destino.z - t.z) < destino.radio + 4) {
       if (destino.bando === t.bando) destino[t.carga.recurso] += t.carga.cantidad;
       t.carga.cantidad = 0;
       const casa = m.lugares.find((x) => x.id === t.casa);
-      if (casa && casa.bando === t.bando) { t.objetivo = casa.id; t.ruta = [casa.x, casa.z, 0]; } else m.tropas.delete(t.id);
+      if (casa && casa.bando === t.bando) { t.toma = casa.id; t.ruta = [casa.x, casa.z, 0]; } else m.tropas.delete(t.id);
     } else if (destino && t.carga?.cantidad === 0 && destino.id === t.casa && Math.hypot(destino.x - t.x, destino.z - t.z) < destino.radio + 4) {
       m.tropas.delete(t.id); // vuelve a su establo
     }

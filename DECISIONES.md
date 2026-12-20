@@ -21,3 +21,7 @@
 | 2026-12-20 | Donde el terreno cierra (río o roca), no se construye muro | Así el río del meandro y las paredes del cañón hacen de defensa (R7) |
 | 2026-12-20 | Las puertas solo dejan pasar al dueño (si están abiertas). Las ciudades neutrales tienen muralla de nivel 1; las capitales, de nivel 2 | Lo pide `ciudad.md`: cerrada para el enemigo |
 | 2026-12-20 | `Mundo.nav` guarda la rejilla de muros y los campos de rutas, sin serializar | Se calcula del resto del mundo |
+| 2026-12-20 | Combate básico ya en el bloque 3 (objetivos, golpes, especialidades, muralla) | Lo necesitan A7, A9, A12 y A14 para poder probarse |
+| 2026-12-20 | Las ciudades neutrales tienen 5 guardias y las puertas cerradas para todos | Hay que asediarlas; las aldeas y puestos se toman al llegar |
+| 2026-12-20 | En la separación, quien está parado se aparta y quien marcha apenas se desvía | Si no, las mulas se atascaban entre las tropas que capturaban |
+| 2026-12-20 | `Tropa.toma` guarda el lugar o edificio objetivo, separado de `objetivo` (tropa enemiga) | El combate borraba el destino de las mulas |

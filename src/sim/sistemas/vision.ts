@@ -1,6 +1,7 @@
 import { VISION } from '../../data/mapa';
 import type { Evento } from '../eventos';
-import type { Mundo } from '../mundo';
+import type { Bando, Mundo, Tropa } from '../mundo';
+import { celdaDe } from '../nav/rejilla';
 import { alturaEn, CELDA, NN, type Terreno } from '../nav/rejilla';
 
 const CADA = Math.round(20 / VISION.pasoPorSegundo);
@@ -33,4 +34,13 @@ export function vision(m: Mundo, _ev: Evento[]): void {
     for (const tr of m.tropas.values()) if (tr.bando === b) mirar(v, m.terreno, tr.x, tr.z, VISION.tropa, tr.capa ? 6 : 0);
     for (const l of m.lugares) if (l.bando === b) mirar(v, m.terreno, l.x, l.z, VISION.lugar + l.radio, 4);
   }
+}
+
+/** ¿Ve el bando `b` a la tropa `t`? Hace falta tenerla en lo visible; el bosque denso y la invisibilidad la ocultan si no hay nadie pegado. */
+export function seVe(m: Mundo, b: Bando, t: Tropa, cercaDe = Infinity): boolean {
+  if (t.bando === b) return true;
+  if (t.dentro) return false;
+  if (b !== 2 && m.vision[b]![celdaDe(t.x, t.z)] !== 2) return false;
+  if (t.invisible > 0 && cercaDe > 3) return false;
+  return !(m.terreno.bosque[celdaDe(t.x, t.z)]! > 150 && cercaDe > VISION.bosque);
 }

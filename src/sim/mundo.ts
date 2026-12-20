@@ -21,6 +21,7 @@ export interface Tropa {
   invisible: number; // pasos que le quedan sin poder ser visto
   casa: number; // lugar del que sale (mulas, guardias neutrales); 0 = ninguno
   dentro: number; // edificio en el que está metida; 0 = fuera
+  toma: number; // lugar que captura, o edificio o ruina en el que va a entrar; 0 = ninguno
   formacion?: 'linea' | 'bloque' | 'alas'; // solo héroes
   objeto?: string; // solo héroes
 }
@@ -40,6 +41,7 @@ export interface Mundo {
   tropas: Map<number, Tropa>; lugares: Lugar[]; mejoras: Record<string, number>[];
   vision: Uint8Array[]; // por bando, 256 x 256: 0 sin explorar, 1 explorado, 2 visible
   ganador: Bando | null;
+  efectos: { cual: 'rayo'; x: number; z: number; bando: Bando; resta: number }[]; // hechizos que caen dentro de poco
   terreno: Terreno; // no se guarda: sale otra vez de la semilla
   nav: Nav; // no se guarda: se calcula a partir de lo demás
 }

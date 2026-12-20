@@ -4,6 +4,7 @@ import { celdaDe } from '../../sim/nav/rejilla';
 import { conNiebla } from '../niebla/aplicar';
 import { mallaEdificios } from './edificios';
 import { mallaMuralla } from './muralla';
+import { mallaLugar } from './lugares';
 
 interface Dibujado { l: Lugar; muro: THREE.Mesh | null; casas: THREE.Mesh; firma: string }
 
@@ -14,7 +15,8 @@ export class Ciudades {
   private readonly mat = conNiebla(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0 }));
   constructor(private readonly m: Mundo, jugador: 0 | 1) {
     for (const l of m.lugares) {
-      const casas = new THREE.Mesh(mallaEdificios(m.terreno, l.edificios, l.bando === 0 && jugador >= 0), this.mat);
+      const propia = mallaLugar(m.terreno, l);
+      const casas = new THREE.Mesh(propia ?? mallaEdificios(m.terreno, l.edificios, l.bando === 0 && jugador >= 0), this.mat);
       casas.castShadow = casas.receiveShadow = true;
       this.grupo.add(casas);
       const d: Dibujado = { l, muro: null, casas, firma: '' };

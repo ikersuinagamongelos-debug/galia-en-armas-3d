@@ -8,7 +8,7 @@ import { mallaTerreno } from '../render/terreno/malla';
 import { materialTerreno } from '../render/terreno/material';
 import { crearArboles } from '../render/vegetacion/arboles';
 import * as THREE from 'three';
-import { crearMundo, nuevaTropa } from '../sim/crear';
+import { crearMundo, tropasIniciales } from '../sim/crear';
 import { aplicar } from '../sim/aplicar';
 import { Ciudades } from '../render/ciudad/ciudades';
 import { Munecos } from '../render/tropas/munecos';
@@ -23,7 +23,7 @@ export interface Partida { mapa: Mapa; mundo: Mundo; dibujo: Dibujo; camara: Con
 /** Une el mundo, el dibujo y la entrada. */
 export function iniciarPartida(mapa: Mapa, lienzo: HTMLCanvasElement, jugador: 0 | 1 = 0): Partida {
   const mundo = crearMundo(mapa.semilla, mapa.terreno, mapa.ciudades);
-  mapa.inicios.forEach(([x, z], b) => { for (let k = 0; k < 6; k++) nuevaTropa(mundo, k < 3 ? 'infanteria' : 'arquero', b as 0 | 1, x + (k % 3) * 1.6, z + 4 + Math.floor(k / 3) * 1.6); });
+  tropasIniciales(mundo);
   const dibujo = crearEscena(lienzo), { escena } = dibujo;
   crearLuz(escena);
   const suelo = new THREE.Mesh(mallaTerreno(mapa.terreno), materialTerreno());
