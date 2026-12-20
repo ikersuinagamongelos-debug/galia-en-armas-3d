@@ -72,7 +72,8 @@ src/
     vegetacion/  arboles.ts  hierba.ts   niebla/  textura.ts  aplicar.ts
     ciudad/  muralla.ts  edificios.ts  danos.ts
     tropas/  hornear.ts  multitud.ts     ya creados y probados
-             detalle.ts  estado.ts  marcas.ts
+             modelos.ts (carga los GLB)  material.ts (color de bando y metal)
+             estado.ts (animación y nivel de detalle)  soldados.ts (dibuja todas)  marcas.ts
     efectos/  flechas.ts  polvo.ts  fuego.ts  estandartes.ts
   ui/
     hud.ts  minimapa.ts  avisos.ts  menus.ts  consejos.ts  sonido.ts  estilo.css

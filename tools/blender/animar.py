@@ -15,6 +15,9 @@ for s, L in (('L', 'Left'), ('R', 'Right')):
           f'muslo.{s}': (f'upperleg01.{s}', 'pelvis', (L + 'UpLeg', L + 'Leg')), f'pierna.{s}': (f'lowerleg01.{s}', f'muslo.{s}', (L + 'Leg', L + 'Foot')),
           f'pie.{s}': (f'foot.{s}', f'pierna.{s}', (L + 'Foot', L + 'ToeBase')), }
 
+# huesos sin piel que siguen la posición de la mano pero giran con el pecho: lanzas, arcos y escudos no dan vueltas con la muñeca
+ARMAS = {'arma.L': 'mano.L', 'arma.R': 'mano.R'}
+
 def reducir(ob, ar, triangulos=3000):
     """Cambia el esqueleto de 163 huesos por el de H, suma los pesos y baja los triángulos."""
     ancla = {v[0]: k for k, v in H.items()}
@@ -35,6 +38,8 @@ def reducir(ob, ar, triangulos=3000):
         e.roll = 0
     for k, v in H.items():
         if v[1]: nuevo.data.edit_bones[k].parent = nuevo.data.edit_bones[v[1]]
+    for k, m in ARMAS.items():
+        pm = nuevo.data.edit_bones[m]; e = nuevo.data.edit_bones.new(k); e.head = pm.head.lerp(pm.tail, .6); e.tail = e.head + Vector((0, 0, .1)); e.roll = 0; e.parent = pm
     bpy.ops.object.mode_set(mode='OBJECT')
     nom = {g.index: destino(g.name) for g in ob.vertex_groups}
     pesos = []
@@ -83,8 +88,11 @@ def poses(fs, ar):
             if k not in R:
                 q = R[pa]
                 R[k] = (q @ (t[k] - h[k])).rotation_difference(p[dr[1]] - p[dr[0]]).to_matrix() @ q if dr else q.copy()
+                if k == 'cuello': R[k] = Matrix.Rotation(.38, 3, R['pecho'] @ Vector((1, 0, 0))) @ R[k]  # el cuello de CMU apunta 22° más atrás que el del cuerpo
             P = R[pa] if pa else Matrix.Identity(3)
             loc[k] = (B[k].inverted() @ P.inverted() @ R[k] @ B[k]).to_quaternion()
+        for k, m in ARMAS.items():
+            if k in B: loc[k] = (B[k].inverted() @ R[m].inverted() @ R['pecho'] @ B[k]).to_quaternion()
         tr = Z @ (fs[0]['Hips'].lerp(fs[-1]['Hips'], i / n)); z = (p['Hips'].z - suelo) * largo
         sal.append((loc, Vector(((p['Hips'].x - tr.x) * largo, (p['Hips'].y - tr.y) * largo, z - h['pelvis'].z + .06))))
     return sal

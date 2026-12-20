@@ -25,3 +25,12 @@
 | 2026-12-20 | Las ciudades neutrales tienen 5 guardias y las puertas cerradas para todos | Hay que asediarlas; las aldeas y puestos se toman al llegar |
 | 2026-12-20 | En la separación, quien está parado se aparta y quien marcha apenas se desvía | Si no, las mulas se atascaban entre las tropas que capturaban |
 | 2026-12-20 | `Tropa.toma` guarda el lugar o edificio objetivo, separado de `objetivo` (tropa enemiga) | El combate borraba el destino de las mulas |
+| 2026-12-20 | Tropas sin atlas de textura: color por vértice con oclusión horneada en Cycles, y la A del color dice el material (0 tela, 0,5 color del bando, 1 metal) | Sin UV que mantener, un solo material por malla y el color del bando sale de la instancia. A distancia de juego una textura no se nota |
+| 2026-12-20 | Dos huesos sin piel, `arma.L` y `arma.R`: siguen a la mano pero giran con el pecho | La captura no tiene muñeca: una lanza, un arco o un escudo pegados a la mano daban vueltas con el antebrazo |
+| 2026-12-20 | Tramos de CMU: quieto 79_86 (0-27, ida y vuelta), espada 02_05 (21-67), lanza 02_05 (237-283), hacha 02_07 (24-85), arco 79_86 (27-101 + 126-151) | Elegidos mirando la velocidad de las manos: cada tramo empieza y acaba en la misma pose. El cuello de CMU se corrige 22° hacia delante |
+| 2026-12-20 | Un GLB por bando (`roma.glb`, `galos.glb`) con 8 tipos y 3 niveles (unos 3.300, 900 y 250 triángulos); los neutrales usan el galo con otro color | Recorte del bloque 4: cuerpo y esqueleto comunes, el equipo cambia por bando |
+| 2026-12-20 | `npx @gltf-transform/cli@4 meshopt --quantization-volume scene` al exportar; Three lo lee con su MeshoptDecoder | No es dependencia del proyecto (se usa con npx, como pedía tools/blender). Con volumen de escena todas las mallas comparten la matriz de enlace y vale un solo horneado |
+| 2026-12-20 | La caballería va a pie con el modelo de élite y el ariete con el de mula hasta tener sus modelos | La caballería puede esperar al bloque 8; el ariete es del bloque 5 |
+| 2026-12-20 | Los soldados se dibujan un 30 % más grandes | A la distancia de la cámara de estrategia, a tamaño real no se leían junto a los edificios |
+| 2026-12-20 | Niveles de detalle: menos de 28 m el 0, menos de 65 m el 1, más lejos el 2; solo el nivel 0 da sombra | 200 soldados: 48.000 triángulos y 17 dibujos con la cámara a 148 m, 156.000 y 25 a 55 m |
+| 2026-12-20 | El ejército inicial aparece en espiral en sitios libres alrededor del centro de la capital | Antes salía dentro del foro y no se veía |

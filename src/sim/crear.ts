@@ -3,8 +3,8 @@ import { NIVELES_MURALLA } from '../data/muralla';
 import { TROPAS } from '../data/tropas';
 import { ECONOMIA, NEUTRALES, PUESTOS } from '../data/economia';
 import { poblacionMaxima } from './sistemas/poblacion';
-import { navVacia, rehacerNav } from './nav/cambios';
-import { NN, type Terreno } from './nav/rejilla';
+import { navVacia, pasable, rehacerNav } from './nav/cambios';
+import { NN, celdaDe, type Terreno } from './nav/rejilla';
 import type { Bando, Lugar, Mundo, TipoLugar, Tropa, TipoTropa } from './mundo';
 
 /** Lo que llega de `gen` para cada lugar (misma forma que `CiudadGen`, sin importar `gen`). */
@@ -68,9 +68,16 @@ export function tropasIniciales(m: Mundo): void {
   for (const l of m.lugares) {
     if (l.tipo !== 'ciudad' || l.bando === 2 || m.lugares.find((x) => x.tipo === 'ciudad' && x.bando === l.bando) !== l) continue;
     const lista: TipoTropa[] = ['heroe', 'infanteria', 'infanteria', 'infanteria', 'infanteria', 'infanteria', 'infanteria', 'arquero', 'arquero', 'arquero', 'arquero', 'sanador', 'caballeria'];
-    let h = 0;
-    lista.forEach((tipo, k) => {
-      const t = nuevaTropa(m, tipo, l.bando, l.x + ((k % 5) - 2) * 1.8, l.z + Math.floor(k / 5) * 1.8 - 2);
+    let h = 0, n = 0;
+    lista.forEach((tipo) => {
+      // En espiral desde el centro, solo en sitios libres: el foro y las casas no se pisan.
+      let x = l.x, z = l.z;
+      for (; n < 4000; n++) {
+        const a = n * 2.399963, r = 1.8 * Math.sqrt(n);
+        x = l.x + Math.cos(a) * r; z = l.z + Math.sin(a) * r;
+        if (pasable(m, l.bando, celdaDe(x, z))) { n++; break; }
+      }
+      const t = nuevaTropa(m, tipo, l.bando, x, z);
       if (tipo === 'heroe') { h = t.id; t.formacion = 'linea'; } else t.heroe = h;
     });
   }
