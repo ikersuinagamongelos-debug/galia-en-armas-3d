@@ -42,7 +42,8 @@ export function partidaIA(semilla: number, dificultad: Dificultad, maxMinutos = 
     if (diario && m.paso % 1200 === 0) for (const ia of ias) {
       const ts = [...m.tropas.values()].filter((t) => t.bando === ia.bando), h = ts.find((t) => t.tipo === 'heroe');
       const ex = m.tropas.get(ia.explorador);
-      diario(m, `b${ia.bando} ${ia.fase} conoce ${m.lugares.filter((l) => l.bando !== ia.bando && m.vision[ia.bando]![Math.floor(l.z / 2) * 256 + Math.floor(l.x / 2)]! > 0).map((l) => l.nombre).join(',')} héroe ${h ? `${h.x.toFixed(0)},${h.z.toFixed(0)} ${h.postura}` : 'muerto'} expl ${ex ? `${ex.x.toFixed(0)},${ex.z.toFixed(0)}` : 'no'} oro ${m.lugares.filter((l) => l.bando === ia.bando).map((l) => l.oro.toFixed(0))}`);
+      const mu = ts.filter((t) => t.tipo === 'mula'), mh = mu.filter((t) => h && t.heroe === h.id);
+      diario(m, `b${ia.bando} ${ia.fase} mulas ${mu.length} con héroe ${mh.length} carga ${mh.reduce((s, t) => s + (t.carga?.cantidad ?? 0), 0)} dist ${mh.map((t) => Math.hypot(t.x - h!.x, t.z - h!.z).toFixed(0)).join('/')} conoce ${m.lugares.filter((l) => l.bando !== ia.bando && m.vision[ia.bando]![Math.floor(l.z / 2) * 256 + Math.floor(l.x / 2)]! > 0).map((l) => l.nombre).join(',')} héroe ${h ? `${h.x.toFixed(0)},${h.z.toFixed(0)} ${h.postura}` : 'muerto'} expl ${ex ? `${ex.x.toFixed(0)},${ex.z.toFixed(0)}` : 'no'} oro ${m.lugares.filter((l) => l.bando === ia.bando).map((l) => l.oro.toFixed(0))}`);
     }
     const ev: Evento[] = darPaso(m, [], aplicar, diario ? MEDIDOS : SISTEMAS);
     for (const e of ev) if (e.tipo === 'capturado') { r.capturas++; diario?.(m, `capturado ${JSON.stringify(e)}`); }

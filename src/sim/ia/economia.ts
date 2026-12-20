@@ -34,7 +34,7 @@ function queReclutar(m: Mundo, ia: EstadoIA, v: Vista, l: Lugar, quiereAriete: b
 /** Economía de la IA: reclutas, mulas en ruta, comida en la taberna, herrería y reparación de murallas. */
 export function pensarEconomia(m: Mundo, ia: EstadoIA, v: Vista, quiereAriete: boolean): Orden[] {
   const o: Orden[] = [];
-  const ciudades = v.propios.filter((l) => l.tipo === 'ciudad');
+  const ciudades = v.propios.filter((l) => l.tipo === 'ciudad' && tiene(l, 'foro')); // sin foro en pie, la ciudad no recluta ni manda mulas
   // Sin héroe no hay ejército: la ciudad con arena y más oro ahorra solo para él.
   const sinHeroe = !v.mias.some((t) => t.tipo === 'heroe') && !v.propios.some((x) => x.cola.some((p) => p.que === 'heroe'));
   const ahorra = sinHeroe ? ciudades.filter((l) => tiene(l, 'arena')).sort((a, b) => b.oro - a.oro)[0] : undefined;

@@ -1,7 +1,8 @@
 import { IA } from '../../data/ia';
 import { TROPAS } from '../../data/tropas';
 import type { Bando, Lugar, Mundo, PiezaMuralla, Tropa } from '../mundo';
-import { planear } from '../nav/capas';
+import { campo, celdaPisable } from '../nav/campo';
+import { celdaDe } from '../nav/rejilla';
 import { seVe } from '../sistemas/vision';
 
 /** Lo que la IA sabe de la partida: lo suyo, las tropas que ve y dónde están los lugares (el mapa de la Galia, como el jugador). No ve tropas fuera de su vista. */
@@ -40,8 +41,8 @@ export function fuera(l: Lugar, p: PiezaMuralla, d: number): { x: number; z: num
 export function puertaDeAsalto(m: Mundo, l: Lugar, desde: Tropa): PiezaMuralla | null {
   const puertas = l.muralla.filter((p) => p.clase === 'puerta').sort((a, b) => distancia(fuera(l, a, IA.distanciaAsalto), desde) - distancia(fuera(l, b, IA.distanciaAsalto), desde));
   for (const p of puertas) {
-    const s = fuera(l, p, IA.distanciaAsalto);
-    if (planear(m, desde, s.x, s.z, 0).length) return p;
+    const s = fuera(l, p, IA.distanciaAsalto), d = campo(m, desde.bando, celdaPisable(m, desde.bando, celdaDe(s.x, s.z)));
+    if (d[celdaPisable(m, desde.bando, celdaDe(desde.x, desde.z))]! < Infinity) return p; // se llega andando por fuera
   }
   return null;
 }

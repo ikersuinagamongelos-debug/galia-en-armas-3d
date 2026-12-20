@@ -7,7 +7,7 @@ export const ECONOMIA = {
   oroInicial: { capital: 400, ciudad: 150, aldea: 0, puesto: 0 }, comidaInicial: { capital: 300, ciudad: 100, aldea: 120, puesto: 0 },
   colaMax: 6, campesinosLlamada: 5,
 };
-export const RACION = { cada: 12 * S, hambreCada: 2 * S, hambreDano: 1, hambreMinimo: 0.15, repostarCada: S, distanciaLugar: 8, distanciaMula: 12 };
+export const RACION = { cada: 12 * S, hambreCada: 2 * S, hambreDano: 1, hambreMinimo: 0.15, repostarCada: S, distanciaLugar: 8, distanciaMula: 24 };
 export const MULAS = { cargas: [100, 500, 1000], rutaCada: 30 * S, rutaMinimo: 100, rutaCarga: 500, robarDistancia: 4, escoltaDistancia: 10 };
 export const CAPTURA = {
   radio: 16, segundosNeutral: 3, segundosAldea: 15, segundosForo: 40, recupera: 0.05, trasCaptura: 30,

@@ -12,12 +12,13 @@ export interface EstadoIA {
   ultima: number; // paso de la última orden al ejército
   explorador: number; ultimaExploracion: number; ultimaMula: number;
   turno: number; // cuántas veces ha pensado: reparte las reclutas
+  descartes: Record<number, number>; // lugar → paso hasta el que no se intenta (no se llega a sus puertas)
   fracasos: number; // ataques seguidos que acabaron en retirada: cada uno pide un ejército mayor
   motivo: string; // por qué cambió de fase la última vez (para depurar)
 }
 
 export function crearIA(bando: 0 | 1, dificultad: Dificultad): EstadoIA {
-  return { bando, dificultad, fase: 'crecer', desde: 0, objetivo: 0, puerta: 0, tramo: 0, fuerzaSalida: 0, ultima: -1e9, explorador: 0, ultimaExploracion: -1e9, ultimaMula: -1e9, turno: 0, fracasos: 0, motivo: '' };
+  return { bando, dificultad, fase: 'crecer', desde: 0, objetivo: 0, puerta: 0, tramo: 0, fuerzaSalida: 0, ultima: -1e9, explorador: 0, ultimaExploracion: -1e9, ultimaMula: -1e9, turno: 0, descartes: {}, fracasos: 0, motivo: '' };
 }
 
 /** La dificultad cambia los ingresos del bando de la IA. Se pone al crear la partida y se guarda con ella. */

@@ -60,3 +60,6 @@
 | 2026-12-20 | La IA vive fuera del mundo (`EstadoIA`) y da órdenes como el jugador; la dificultad cambia los ingresos y se guarda en `mejoras[bando].ingresos` | Al cargar una partida, la dificultad sale de ahí y la IA vuelve a empezar desde 'reunir' |
 | 2026-12-20 | `npm test` juega una sola partida IA contra IA; las 10 por dificultad van con `npm run ia` | Cada partida tarda 30-60 s: 30 partidas no caben en cada revisión |
 | 2026-12-20 | Sin IA en las escenas `?prueba`, ni con `?ia=0` | Las escenas de prueba controlan las tropas a mano |
+| 2026-12-20 | La mula da de comer a 24 m (antes 12) | Un ejército en línea ocupa unos 20 m: con 12 m la mitad pasaba hambre junto a su mula |
+| 2026-12-20 | La IA compra comida con el oro que le sobra y lleva mulas grandes con el ejército | En los asedios largos el ejército moría de hambre |
+| 2026-12-20 | La IA elige la puerta a la que se llega andando (campo de rutas) y descarta 5 min la ciudad sin puerta alcanzable | Antes se quedaba quieta ante ciudades a las que no había camino |
