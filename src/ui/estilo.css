@@ -4,3 +4,62 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 #estado{position:fixed;left:max(12px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));background:#1d1411d0;padding:6px 10px;border-radius:6px}
 #girar{display:none;position:fixed;inset:0;z-index:99;background:#1d1411;place-content:center;justify-items:center;font-size:20px}
 @media (orientation:portrait){#girar{display:grid}}
+/* Interfaz de juego (R1): todo encima del lienzo, dentro de las zonas seguras. */
+:root{--si:max(8px,env(safe-area-inset-left));--sd:max(8px,env(safe-area-inset-right));--ss:max(6px,env(safe-area-inset-top));--sb:max(6px,env(safe-area-inset-bottom));--fondo:#1d1411e6;--borde:#6b4a2e;--claro:#f6e6c8;--oro:#f2d36b;--panel:min(42vw,330px)}
+.interfaz{position:fixed;inset:0;pointer-events:none;z-index:5;font-size:14px}
+.interfaz>*{pointer-events:auto}
+.interfaz [hidden]{display:none!important}
+svg{flex:none}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:4px 10px;border:1px solid var(--borde);border-radius:8px;background:#3a2718;color:var(--claro);font:600 14px/1.1 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.boton small{font-weight:500;opacity:.8;margin-left:2px}
+.boton:active{background:#5a3b22}
+.boton.marcado{background:#7a4f1e;border-color:var(--oro);color:#fff}
+.boton.apagado{opacity:.5}
+.boton.pequeno{padding:4px 8px}
+.boton.grande{width:100%;min-height:52px;font-size:17px;justify-content:flex-start}
+.barra{position:absolute;top:var(--ss);left:var(--si);right:var(--sd);display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
+.barra>*{pointer-events:auto;background:var(--fondo);border:1px solid var(--borde);border-radius:8px;display:flex;align-items:center;gap:8px;padding:0 8px;min-height:44px}
+.barra .mandos{padding:0;gap:0}.barra .mandos .boton{border:0;background:none}
+.cuentas{display:flex;gap:10px;align-items:center;font-variant-numeric:tabular-nums}
+.cuentas span{display:inline-flex;align-items:center;gap:3px}
+.cuentas svg{width:18px;height:18px;color:var(--oro)}
+.heroes{position:absolute;left:var(--si);top:calc(var(--ss) + 54px);display:flex;flex-direction:column;gap:6px}
+.retrato{position:relative;width:52px;height:52px;border-radius:10px;border:2px solid var(--borde);background:#2a1b12;color:var(--claro);display:grid;place-items:center;padding:0;cursor:pointer}
+.retrato.bando0{color:#e8735f}.retrato.bando1{color:#7fa6ea}
+.retrato.marcado{border-color:var(--oro)}
+.retrato b{position:absolute;right:3px;top:1px;font-size:13px;color:var(--claro)}
+.retrato .barrita{position:absolute;left:4px;right:4px;bottom:4px;min-width:0}
+.barrita{height:5px;background:#0006;border-radius:3px;overflow:hidden;min-width:60px;flex:1}
+.barrita i{display:block;height:100%;background:#79c04a}
+.minimapa{position:absolute;left:var(--si);bottom:var(--sb);width:112px;height:112px;border:2px solid var(--borde);border-radius:8px;image-rendering:pixelated;background:#000}
+.ordenes{position:absolute;right:var(--sd);bottom:var(--sb);max-width:min(52vw,420px);background:var(--fondo);border:1px solid var(--borde);border-radius:10px;padding:6px}
+.ordenes .cuantas{font-weight:600;margin:0 2px 4px;color:var(--oro)}
+.ordenes .botones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.ordenes .boton{flex-direction:column;gap:1px;padding:3px 4px;font-size:12.5px;min-height:48px}
+.lateral:not([hidden])~.ordenes{right:calc(var(--sd) + var(--panel) + 8px);max-width:calc(100vw - var(--panel) - 140px - var(--si) - var(--sd))}
+.lateral:not([hidden])~.ordenes .botones{grid-template-columns:repeat(4,48px)}
+.lateral:not([hidden])~.ordenes .boton span{display:none}
+.lateral:not([hidden])~.consejo{left:calc((100vw - var(--panel) - var(--sd)) / 2 + 40px);max-width:calc(100vw - var(--panel) - 220px)}
+.lateral{position:absolute;right:var(--sd);top:calc(var(--ss) + 52px);bottom:var(--sb);width:var(--panel);background:var(--fondo);border:1px solid var(--borde);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}
+.lateral header{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 2px 10px;border-bottom:1px solid var(--borde)}
+.lateral h2{font-size:15px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lateral .cerrar{border:0;background:none}
+.lateral .cuerpo{overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:6px;overscroll-behavior:contain}
+.lateral h3{font-size:14px;margin:6px 0 0;color:var(--oro)}
+.fila{display:flex;align-items:center;gap:8px}
+.nota{margin:0;opacity:.85;font-size:14px}
+.rejilla{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.rejilla .boton{justify-content:flex-start}
+.grupo{display:flex;gap:4px}.grupo .boton{flex:1}
+.cola{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.pedido{background:#0004;border-radius:6px;padding:4px 6px}
+.destino{display:flex;align-items:center;gap:4px}.destino>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aviso{position:absolute;left:50%;bottom:calc(var(--sb) + 8px);transform:translateX(-50%);background:#5a1d14f0;border:1px solid #c4573f;border-radius:8px;padding:10px 14px;max-width:46vw;text-align:center;pointer-events:none}
+.consejo{position:absolute;left:50%;top:calc(var(--ss) + 54px);transform:translateX(-50%);max-width:min(46vw,380px);background:#24301cf0;border:1px solid #6f8a45;border-radius:8px;display:flex;align-items:flex-start;gap:4px;padding:4px 4px 4px 12px}
+.consejo p{margin:8px 0;font-size:14px}
+.recuadro{position:absolute;border:2px dashed var(--oro);background:#f2d36b22;pointer-events:none}
+.menu{position:fixed;inset:0;z-index:20;background:#120c09d0;display:grid;place-items:center}
+.menu .tarjeta{width:min(360px,80vw);background:#2a1b12;border:1px solid var(--borde);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.menu h1{margin:0 0 6px;font-size:26px;text-align:center;color:var(--oro);letter-spacing:.02em}
+.menu.inicio{background:radial-gradient(circle at 50% 30%,#4a3020,#140d09)}
+@media (max-height:400px){.heroes{gap:4px}.retrato{width:46px;height:46px}.minimapa{width:96px;height:96px}}

@@ -10,7 +10,8 @@
     "test": "vitest run",
     "shot": "node tools/shots/shot.mjs",
     "revisar": "node tools/revisar.mjs",
-    "todo": "npm run revisar && npm test && npm run build"
+    "todo": "npm run revisar && npm test && npm run build",
+    "toques": "node tools/shots/toques.mjs"
   },
   "dependencies": {
     "simplex-noise": "^4.0.3",

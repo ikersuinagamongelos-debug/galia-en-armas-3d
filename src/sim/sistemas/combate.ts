@@ -1,4 +1,5 @@
 import { COMBATE, NIVELES, OBJETOS } from '../../data/combate';
+import { HERRERIA } from '../../data/economia';
 import { MURALLA } from '../../data/muralla';
 import { TROPAS } from '../../data/tropas';
 import type { Evento } from '../eventos';
@@ -12,8 +13,8 @@ import { alcanceDe, enemigos } from './objetivos';
 /** Daño de un golpe con todas las ventajas (A9, A12, muralla). */
 export function dano(m: Mundo, a: Tropa, d: Tropa): number {
   const da = TROPAS[a.tipo], dd = TROPAS[d.tipo], fa = bonoFormacion(m, a), fd = bonoFormacion(m, d);
-  let at = (da.ataque + fa.ataque) * factorNivel(a, d) * (a.objeto ? OBJETOS.amuleto.ataque : 1);
-  let ar = dd.armadura + fd.armadura + (d.tipo === 'lancero' && !d.ruta.length ? COMBATE.lanceroQuieto : 0);
+  let at = (da.ataque + fa.ataque) * factorNivel(a, d) * (a.objeto ? OBJETOS.amuleto.ataque : 1) * (1 + (m.mejoras[a.bando]?.armas ?? 0) * HERRERIA.armas.porNivel);
+  let ar = dd.armadura + fd.armadura + (m.mejoras[d.bando]?.armaduras ?? 0) * HERRERIA.armaduras.porNivel + (d.tipo === 'lancero' && !d.ruta.length ? COMBATE.lanceroQuieto : 0);
   if (a.tipo === 'lancero' && d.tipo === 'caballeria') at *= COMBATE.lanceroContraCaballo;
   if (a.tipo === 'elite' && a.bando !== 0) at *= COMBATE.golpeHacha;
   if (a.tipo === 'caballeria' && a.impulso >= COMBATE.cargaPasos) at *= COMBATE.cargaFactor;

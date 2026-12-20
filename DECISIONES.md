@@ -41,3 +41,12 @@
 | 2026-12-20 | Las flechas se dibujan un 50 % más largas y claras de lo real | A la distancia de juego una flecha real no se ve |
 | 2026-12-20 | Escalas sí (no se recortan): la infantería las apoya en medio de un tramo en 8 s mientras alguien la sujete al pie; luego suben al adarve y luchan arriba. Se pierden si cae el tramo o se toma la ciudad. Los defensores no las tiran todavía | Había tiempo. En medio del tramo para que no queden dentro de las torres |
 | 2026-12-20 | La infantería que ha subido al adarve persigue por el adarve a los enemigos de arriba; los arqueros de guarnición siguen sin moverse | Si no, quien escalaba se quedaba quieto junto a la escala |
+| 2026-12-20 | Los 9 edificios comparten un solo panel (`paneles/edificio.ts`) que cambia según el tipo | Recorte permitido del bloque 6: el panel se comparte, el modelo no |
+| 2026-12-20 | Las órdenes de la interfaz se aplican al momento con `aplicar`, no en la cola del siguiente paso | Así el panel enseña enseguida el motivo si no se puede. Todo corre en el mismo hilo, entre pasos |
+| 2026-12-20 | Mejorar la muralla: por pieza (desde su panel, coste del nivel entre 8) o toda a la vez (desde el taller o el panel) | `bloque-6.md` pide mejorar un tramo con toques; la ciudad entera de golpe cuesta miles de oro |
+| 2026-12-20 | Herrería: armas (+12 % de ataque por nivel) y armaduras (+1 por nivel), dos niveles, para todo el bando. Taberna: 60 de oro por 100 de comida. Reparar edificios: 0,25 de oro por punto de vida | Para que cada panel tenga algo que hacer (sin botones vacíos) |
+| 2026-12-20 | Con `?semilla` o `?prueba` se entra directo en la partida; sin nada, sale el menú de inicio con semilla al azar | Las capturas y pruebas siguen igual; el jugador ve el menú |
+| 2026-12-20 | `?e2e=1` deja en `window.__galia` dónde cae en pantalla un punto del mundo y qué hay bajo un punto | La prueba con toques necesita saber dónde tocar; las acciones siguen siendo toques reales |
+| 2026-12-20 | Guardado automático cada 30 s de juego en `localStorage`, con versión; la niebla se guarda comprimida por tramos | Una partida guardada ocupa unos cientos de KB |
+| 2026-12-20 | Las piezas de interfaz son clases pequeñas | Guardan sus elementos del DOM, como los recursos de la tarjeta gráfica en `render` |
+| 2026-12-20 | Mula sin destino ("Sacar una mula aquí") además de mula a otro lugar y ruta fija | Al empezar no hay otro lugar propio adonde mandarla |

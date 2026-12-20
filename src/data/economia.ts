@@ -19,3 +19,8 @@ export const RECLUTA: Record<string, { edificio: 'cuartel' | 'establo' | 'templo
   heroe: { edificio: 'arena', segundos: 25 }, ariete: { edificio: 'taller', segundos: 40 },
 };
 export const NEUTRALES = { guardias: 6, alejarseMax: 35, premioCampamento: 300, nivelRuina: 3 };
+/** Herrería: cada nivel cuesta lo indicado; las armas suben el ataque y las armaduras, la armadura. */
+export const HERRERIA = { armas: { costes: [250, 500], porNivel: 0.12 }, armaduras: { costes: [250, 500], porNivel: 1 } };
+/** Taberna: comprar comida con oro. Reparar edificios: oro por punto de vida. */
+export const TABERNA = { oro: 60, comida: 100 };
+export const REPARAR = { oroPorVidaEdificio: 0.25 };

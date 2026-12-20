@@ -5,7 +5,7 @@ import type { OrdenDada } from './ordenes';
 import { MULAS } from '../data/economia';
 import { pedirRecluta } from './sistemas/reclutar';
 import { enviarMula } from './sistemas/mulas';
-import { mejorarMuralla, repararMuralla } from './obras';
+import { comprarComida, mejorarHerreria, mejorarMuralla, repararEdificio, repararMuralla } from './obras';
 
 const lugarMio = (m: Mundo, o: OrdenDada, id: number): Lugar | string => {
   const l = m.lugares.find((x) => x.id === id);
@@ -45,8 +45,16 @@ export function aplicar(m: Mundo, o: OrdenDada): string {
     case 'mejorar': case 'reparar': {
       const l = lugarMio(m, o, q.lugar);
       if (typeof l === 'string') return l;
-      if (q.que !== 'muralla') return 'Esa mejora todavía no está disponible';
-      return q.tipo === 'mejorar' ? mejorarMuralla(m, l) : repararMuralla(m, l);
+      if (q.que === 'muralla') return q.tipo === 'mejorar' ? mejorarMuralla(m, l) : repararMuralla(m, l);
+      if (q.que.startsWith('pieza:')) {
+        const p = l.muralla.find((x) => x.id === Number(q.que.slice(6)));
+        return !p ? 'Esa pieza no es de esta ciudad' : q.tipo === 'mejorar' ? mejorarMuralla(m, l, p) : 'Se repara toda la muralla a la vez';
+      }
+      return q.tipo === 'mejorar' ? mejorarHerreria(m, l, q.que) : repararEdificio(l, Number(q.que));
+    }
+    case 'comprar': {
+      const l = lugarMio(m, o, q.lugar);
+      return typeof l === 'string' ? l : q.que === 'comida' ? comprarComida(l) : 'Eso no se vende';
     }
     case 'cancelar': {
       const l = lugarMio(m, o, q.lugar);

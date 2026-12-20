@@ -1,0 +1,26 @@
+/** Iconos propios en SVG (sin emojis). Trazo con currentColor, 24 × 24. */
+const s = (d: string): string => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+export const ICONOS = {
+  oro: s('<circle cx="12" cy="12" r="7"/><path d="M12 8v8M9.5 10h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/>'),
+  comida: s('<path d="M12 21V9M12 9c-3 0-5-2-5-5 3 0 5 2 5 5zM12 13c-3 0-5-2-5-5M12 13c3 0 5-2 5-5M12 9c3 0 5-2 5-5-3 0-5 2-5 5"/>'),
+  gente: s('<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.5 5.5 5.8"/>'),
+  pausa: s('<path d="M8 5v14M16 5v14"/>'),
+  seguir: s('<path d="M7 4l12 8-12 8z"/>'),
+  velocidad: s('<path d="M4 6l7 6-7 6zM13 6l7 6-7 6z"/>'),
+  menu: s('<path d="M4 7h16M4 12h16M4 17h16"/>'),
+  cerrar: s('<path d="M6 6l12 12M18 6L6 18"/>'),
+  escudo: s('<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>'),
+  bandera: s('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),
+  escala: s('<path d="M8 3l-3 18M16 3l3 18M7 8h10M6.3 13h11.4M5.5 18h13"/>'),
+  ariete: s('<path d="M3 14h14M17 11l4 3-4 3M6 14v4M13 14v4M5 10l3-3h6l3 3"/>'),
+  rayo: s('<path d="M13 3L5 14h6l-2 7 8-11h-6z"/>'),
+  volver: s('<path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>'),
+  ojo: s('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+  salir: s('<path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/>'),
+  fila: s('<path d="M4 8h16M4 16h16"/><circle cx="6" cy="8" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="18" cy="8" r="1"/>'),
+  martillo: s('<path d="M14 4l6 6-3 3-6-6zM12 9L4 17l3 3 8-8"/>'),
+  mula: s('<path d="M4 17v-5l3-4h8l3-3 2 2-2 3v7M8 17v-4M15 17v-4M9 8l1-3"/>'),
+  espada: s('<path d="M14 4h6v6L9 21l-3-3zM5 15l4 4M3 21l3-3"/>'),
+  arco: s('<path d="M6 3c8 3 8 15 0 18M6 3v18M6 12h14M17 9l3 3-3 3"/>'),
+  casco: s('<path d="M4 15a8 8 0 0 1 16 0v3H4zM12 7V3M9 3h6"/>'),
+};

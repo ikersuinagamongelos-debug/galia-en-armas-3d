@@ -52,5 +52,14 @@ export async function ejecutar(nombre: string, p: Partida): Promise<void> {
     await new Promise((res) => setTimeout(res, 1200));
     console.info('asedio', l.nombre, 'puertaXZ', mx.toFixed(0), mz.toFixed(0), 'escalaXZ', e?.x.toFixed(0), e?.z.toFixed(0), 'mios', [...mundo.tropas.values()].filter((t) => t.capa === 1 && t.bando === jugador).map((t) => t.x.toFixed(0) + ',' + t.z.toFixed(0)).join(' '), 'flechas', fl, 'centinelas', [...mundo.tropas.values()].filter((t) => t.capa === 1).map((t) => Math.round(t.vida)).join(','), 'en vuelo', p.flechas.enVuelo, 'escalas', JSON.stringify(l.escalas.map((e) => e.falta)), 'arriba', [...mundo.tropas.values()].filter((t) => t.capa === 1 && t.bando === jugador).length, 'puerta', Math.round(puerta.vida), '/', puerta.vidaMax, JSON.stringify(p.soldados.cuenta));
   }
+  if (nombre === 'interfaz') {
+    // Ejército del héroe elegido y el panel del cuartel abierto: para ver que todo cabe.
+    const h = [...mundo.tropas.values()].find((t) => t.bando === jugador && t.tipo === 'heroe')!, l = mundo.lugares.find((c) => c.bando === jugador && c.tipo === 'ciudad')!;
+    p.control.ctx.elegir([h.id, ...[...mundo.tropas.values()].filter((t) => t.heroe === h.id).map((t) => t.id)]);
+    p.control.interfaz.abrirEdificio(l.id, l.edificios.find((e) => e.tipo === 'cuartel')!.id);
+    p.control.ctx.mandar({ tipo: 'reclutar', lugar: l.id, que: 'arquero' });
+    camara.estado.distancia = 60; camara.ir(h.x, h.z);
+    p.control.interfaz.actualizar();
+  }
   if (nombre === 'todo') { p.reloj.pausa = true; mundo.vision[jugador]!.fill(2); niebla.actualizar(mundo.vision[jugador]!); p.ciudades.actualizar(mundo.vision[jugador]!); camara.estado.distancia = 300; camara.ir(256, 290); }
 }

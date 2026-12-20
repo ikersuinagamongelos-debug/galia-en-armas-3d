@@ -1,10 +1,13 @@
 import { generarEnTrabajador } from './juego/generar';
 import { iniciarPartida } from './juego/partida';
 import { cargarModelos } from './render/tropas/modelos';
+import { deTexto, leerGuardada } from './juego/guardar';
+import { aPantalla, tocarMundo } from './juego/seleccion';
+import { alturaPie } from './render/ciudad/adarve';
+import { menuInicio } from './ui/menu';
 
 const consulta = new URLSearchParams(location.search);
 const estado = document.getElementById('estado')!;
-const semilla = Number(consulta.get('semilla') ?? 7);
 const lienzo = document.getElementById('escena') as HTMLCanvasElement;
 
 if (consulta.get('prueba') === 'multitud') {
@@ -13,10 +16,22 @@ if (consulta.get('prueba') === 'multitud') {
   await (await import('./pruebas/multitud')).pruebaMultitud(d.render, d.escena, d.camara, await cargarModelos());
   estado.hidden = true;
 } else {
+  // Con ?semilla o ?prueba se entra directo (capturas y pruebas); si no, menú de inicio.
+  const directo = consulta.has('semilla') || consulta.has('prueba');
+  const modelosCargando = cargarModelos();
+  let jugador: 0 | 1 = consulta.get('bando') === '1' ? 1 : 0, semilla = Number(consulta.get('semilla') ?? 7), guardada = null as ReturnType<typeof leerGuardada>;
+  if (!directo) {
+    estado.hidden = true;
+    const g = leerGuardada(), eleccion = await menuInicio(document.body, !!g);
+    estado.hidden = false;
+    if (eleccion.seguir && g) { guardada = g; jugador = g.jugador; semilla = g.semilla; } else { jugador = eleccion.jugador; semilla = Math.floor(Math.random() * 1e6); }
+  }
   estado.textContent = 'Generando el mapa…';
-  const [mapa, modelos] = await Promise.all([generarEnTrabajador(semilla), cargarModelos()]);
-  const partida = iniciarPartida(mapa, modelos, lienzo);
+  const [mapa, modelos] = await Promise.all([generarEnTrabajador(semilla), modelosCargando]);
+  const partida = iniciarPartida(mapa, modelos, lienzo, jugador, guardada ? deTexto(guardada.datos, semilla, mapa.terreno) : undefined);
   const prueba = consulta.get('prueba');
+  // Para las pruebas con toques: dónde cae en pantalla un punto del mundo.
+  if (consulta.has('e2e')) Object.assign(window, { __galia: { partida, pantalla: (x: number, z: number, capa: 0 | 1 = 0, alto = 1) => aPantalla(partida.dibujo.camara, x, alturaPie(partida.mundo, x, z, capa) + alto, z), tocar: (x: number, y: number) => tocarMundo(partida.mundo, partida.dibujo.camara, x, y) } });
   if (prueba) await (await import('./pruebas/escenas')).ejecutar(prueba, partida);
   estado.hidden = true;
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));

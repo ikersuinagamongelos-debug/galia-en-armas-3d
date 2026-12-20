@@ -45,6 +45,8 @@ src/
     partida.ts             une mundo, dibujo e interfaz
     bucle.ts               paso fijo a 20 por segundo e interpolación
     guardar.ts             guardado con número de versión
+    control.ts             toques → elegir, abrir paneles u órdenes
+    seleccion.ts           qué hay bajo el dedo (tropa, muralla, edificio, suelo)
   data/
     tropas.ts  edificios.ts  muralla.ts  bandos.ts  formaciones.ts
     economia.ts  dificultad.ts  textos.ts
@@ -75,11 +77,13 @@ src/
     tropas/  hornear.ts  multitud.ts     ya creados y probados
              modelos.ts (carga los GLB)  material.ts (color de bando y metal)
              estado.ts (animación y nivel de detalle)  soldados.ts (dibuja todas)  marcas.ts
-    efectos/  flechas.ts  polvo.ts  fuego.ts  estandartes.ts
+    efectos/  flechas.ts  anillos.ts (tropas elegidas)  polvo.ts  fuego.ts  estandartes.ts
   ui/
-    hud.ts  minimapa.ts  avisos.ts  menus.ts  consejos.ts  sonido.ts  estilo.css
-    entrada/  gestos.ts  seleccion.ts  tocar.ts
-    paneles/  base.ts  foro.ts  cuartel.ts  herreria.ts  arena.ts  templo.ts  taberna.ts  taller.ts  muralla.ts
+    interfaz.ts (lo junta todo)  contexto.ts (lo que la interfaz lee y manda)  dom.ts  iconos.ts
+    barra.ts  minimapa.ts  aviso.ts  menu.ts  consejos.ts  sonido.ts  estilo.css
+    entrada/  gestos.ts
+    paneles/  lateral.ts (panel derecho)  edificio.ts (los 9 edificios)  mulas.ts  muralla.ts  cuentas.ts
+              ordenes.ts (abajo a la derecha)  heroes.ts (retratos)
 tests/        una prueba por mecánica y por sistema
 tools/        blender/  shots/  revisar.mjs
 ```

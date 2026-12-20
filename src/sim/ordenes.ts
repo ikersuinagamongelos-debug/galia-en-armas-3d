@@ -9,7 +9,7 @@ export type Orden =
   | { tipo: 'aguantar' | 'retirar' | 'soltar'; tropas: number[] }
   | { tipo: 'unir'; tropas: number[]; heroe: number }
   | { tipo: 'formar'; heroe: number; formacion: 'linea' | 'bloque' | 'alas' }
-  | { tipo: 'reclutar' | 'mejorar' | 'reparar' | 'cancelar'; lugar: number; que: string }
+  | { tipo: 'reclutar' | 'mejorar' | 'reparar' | 'cancelar' | 'comprar'; lugar: number; que: string }
   | { tipo: 'mula'; lugar: number; hasta: number; recurso: Recurso; cantidad: number; seguir?: boolean }
   | { tipo: 'ruta'; lugar: number; hasta: number | null; recurso: Recurso }
   | { tipo: 'puerta'; pieza: number; abrir: boolean }
