@@ -5,7 +5,7 @@ export const TROPA_NOMBRE: Record<string, [string, string]> = {
 };
 export const TEXTOS = {
   oro: 'Oro', comida: 'Comida', poblacion: 'Gente', lealtad: 'Lealtad', vida: 'Vida', cola: 'En cola', vacia: 'Nada en cola',
-  pausa: 'Pausa', seguir: 'Seguir', velocidad: 'Velocidad', menu: 'Menú', cerrar: 'Cerrar',
+  pausa: 'Pausa', seguir: 'Seguir', velocidad: 'Velocidad', menu: 'Menú', sonido: 'Sonido', silencio: 'Silencio', cerrar: 'Cerrar',
   reparar: 'Reparar', mejorar: 'Mejorar', cancelar: 'Quitar el último', reclutar: 'Reclutar',
   meter: 'Meter las elegidas', mula: 'Mulas', mulaSacar: 'Sacar una mula aquí', ruta: 'Ruta fija', sinRuta: 'Quitar ruta', destino: 'Destino', carga: 'Carga',
   muralla: 'Muralla', nivel: 'Nivel', puertaAbrir: 'Abrir puerta', puertaCerrar: 'Cerrar puerta',

@@ -3,9 +3,9 @@ export type Dificultad = 'facil' | 'normal' | 'dificil';
 export const DIFICULTADES: Dificultad[] = ['facil', 'normal', 'dificil'];
 export const DIFICULTAD: Record<Dificultad, { ingresos: number; primerAtaque: number; ejercito: number; prudencia: number }> = {
   // ingresos: oro y comida de más (o de menos); ejercito: tropas que reúne antes de salir; prudencia: se retira al bajar de esta parte de su fuerza.
-  facil: { ingresos: -0.25, primerAtaque: 480, ejercito: 22, prudencia: 0.5 },
-  normal: { ingresos: 0, primerAtaque: 300, ejercito: 18, prudencia: 0.35 },
-  dificil: { ingresos: 0.25, primerAtaque: 200, ejercito: 16, prudencia: 0.2 },
+  facil: { ingresos: -0.25, primerAtaque: 360, ejercito: 22, prudencia: 0.5 },
+  normal: { ingresos: 0, primerAtaque: 240, ejercito: 18, prudencia: 0.35 },
+  dificil: { ingresos: 0.25, primerAtaque: 180, ejercito: 16, prudencia: 0.2 },
 };
 export const IA = {
   cada: 40, // piensa cada 2 s (pasos)

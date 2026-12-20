@@ -4,6 +4,8 @@ export const ICONOS = {
   oro: s('<circle cx="12" cy="12" r="7"/><path d="M12 8v8M9.5 10h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/>'),
   comida: s('<path d="M12 21V9M12 9c-3 0-5-2-5-5 3 0 5 2 5 5zM12 13c-3 0-5-2-5-5M12 13c3 0 5-2 5-5M12 9c3 0 5-2 5-5-3 0-5 2-5 5"/>'),
   gente: s('<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.5 5.5 5.8"/>'),
+  sonido: s('<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'),
+  silencio: s('<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/>'),
   pausa: s('<path d="M8 5v14M16 5v14"/>'),
   seguir: s('<path d="M7 4l12 8-12 8z"/>'),
   velocidad: s('<path d="M4 6l7 6-7 6zM13 6l7 6-7 6z"/>'),

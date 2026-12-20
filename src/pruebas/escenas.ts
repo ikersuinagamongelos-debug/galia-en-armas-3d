@@ -52,6 +52,16 @@ export async function ejecutar(nombre: string, p: Partida): Promise<void> {
     await new Promise((res) => setTimeout(res, 1200));
     console.info('asedio', l.nombre, 'puertaXZ', mx.toFixed(0), mz.toFixed(0), 'escalaXZ', e?.x.toFixed(0), e?.z.toFixed(0), 'mios', [...mundo.tropas.values()].filter((t) => t.capa === 1 && t.bando === jugador).map((t) => t.x.toFixed(0) + ',' + t.z.toFixed(0)).join(' '), 'flechas', fl, 'centinelas', [...mundo.tropas.values()].filter((t) => t.capa === 1).map((t) => Math.round(t.vida)).join(','), 'en vuelo', p.flechas.enVuelo, 'escalas', JSON.stringify(l.escalas.map((e) => e.falta)), 'arriba', [...mundo.tropas.values()].filter((t) => t.capa === 1 && t.bando === jugador).length, 'puerta', Math.round(puerta.vida), '/', puerta.vidaMax, JSON.stringify(p.soldados.cuenta));
   }
+  if (nombre === 'fuego') {
+    // Ciudad propia con casas ardiendo, casas heridas y un tramo de muralla roto.
+    const l = mundo.lugares.find((c) => c.bando === jugador && c.tipo === 'ciudad')!;
+    l.edificios.forEach((b, i) => { if (i % 3 === 0) b.vida = 0; else if (i % 3 === 1) b.vida = b.vidaMax * 0.3; });
+    const q = l.muralla.find((q) => q.clase === 'tramo');
+    if (q) q.vida = 0;
+    p.ciudades.actualizar(mundo.vision[jugador]!);
+    camara.estado.distancia = 80; camara.ir(l.x, l.z);
+    await new Promise((res) => setTimeout(res, 2500));
+  }
   if (nombre === 'interfaz') {
     // Ejército del héroe elegido y el panel del cuartel abierto: para ver que todo cabe.
     const h = [...mundo.tropas.values()].find((t) => t.bando === jugador && t.tipo === 'heroe')!, l = mundo.lugares.find((c) => c.bando === jugador && c.tipo === 'ciudad')!;

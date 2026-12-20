@@ -5,7 +5,7 @@ export const ASEDIO = {
   /** La piedra aguanta más: el daño a la pieza se divide por esto según su nivel. */
   dureza: { 1: 1, 2: 1.4, 3: 1.9 } as Record<number, number>,
   /** Las torres disparan solas a lo que esté a tiro. */
-  torre: { alcance: 28, dano: 7, recarga: 2.5 },
+  torre: { alcance: 26, dano: 4, recarga: 3 },
   /** Los puestos disparan una flecha por cada tropa suya cerca, hasta 'max'. */
   puesto: { alcance: 24, dano: 5, recarga: 2.5, max: 4 },
   /** Escala de asalto: segundos que tardan en apoyarla al pie del tramo y quién puede llevarla. */

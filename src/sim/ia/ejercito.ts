@@ -44,7 +44,8 @@ function reunir(m: Mundo, ia: EstadoIA, v: Vista, e: Ejercito, o: Orden[]): bool
   const l = sinCiudades ? undefined : elegirObjetivo(m, ia, v, e, rival);
   const d = DIFICULTAD[ia.dificultad], vida = e.tropas.reduce((s, t) => s + t.vida / t.vidaMax, 0) / e.tropas.length;
   const espera = m.paso - ia.desde, bastantes = (sinCiudades && e.tropas.length >= 6) || e.tropas.length >= Math.min(45, d.ejercito + ia.fracasos * IA.porFracaso);
-  const listo = bastantes && espera > 20 * S && (vida > 0.7 || espera > 150 * S); // con hambre no se cura: no espera siempre
+  const racion = e.tropas.reduce((s, t) => s + t.racion, 0) / e.tropas.length;
+  const listo = bastantes && espera > 20 * S && ((vida > 0.7 && racion > 12) || espera > 150 * S); // con hambre no se cura: no espera siempre
   const quiereAriete = !!l && l.muralla.length > 0 && !abierta(l);
   if (!listo) { ir(m, ia, o, e, e.casa.x, e.casa.z, 'mover', 35); return quiereAriete; }
   if (!l) {
@@ -121,12 +122,12 @@ function asediar(m: Mundo, ia: EstadoIA, v: Vista, e: Ejercito, l: Lugar, o: Ord
 function tomar(m: Mundo, ia: EstadoIA, v: Vista, e: Ejercito, l: Lugar, o: Orden[]): void {
   const [fx, fz] = puntoCaptura(l);
   const defensores = v.enemigas.filter((t) => t.capa === 0 && Math.hypot(t.x - fx, t.z - fz) < l.radio + 10);
+  if (m.paso - ia.desde > 300 * S) return cambiarFase(m, ia, 'reunir', 'toma larga');
   if (!toca(m, ia) || !(parado(e.h) || e.tropas.every((t) => t.postura !== 'capturar'))) return;
   if (defensores.length) {
     const c = centro(defensores);
     mandar(m, ia, o, { tipo: 'avanzar', tropas: ids(e.tropas), x: c.x, z: c.z });
   } else mandar(m, ia, o, { tipo: 'capturar', tropas: ids(e.tropas), lugar: l.id });
-  if (m.paso - ia.desde > 300 * S) cambiarFase(m, ia, 'reunir', 'toma larga');
 }
 
 /** Piensa el ejército principal. Devuelve si hace falta un ariete. */

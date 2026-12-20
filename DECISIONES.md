@@ -63,3 +63,7 @@
 | 2026-12-20 | La mula da de comer a 24 m (antes 12) | Un ejército en línea ocupa unos 20 m: con 12 m la mitad pasaba hambre junto a su mula |
 | 2026-12-20 | La IA compra comida con el oro que le sobra y lleva mulas grandes con el ejército | En los asedios largos el ejército moría de hambre |
 | 2026-12-20 | La IA elige la puerta a la que se llega andando (campo de rutas) y descarta 5 min la ciudad sin puerta alcanzable | Antes se quedaba quieta ante ciudades a las que no había camino |
+| 2026-12-20 | Torres más flojas: alcance 26, daño 4, recarga 3 s (antes 28, 7, 2,5) | Con las torres de antes casi ninguna capital caía y las partidas no acababan |
+| 2026-12-20 | La IA ataca antes: primer ataque a los 6, 4 y 3 min según la dificultad | Las partidas llegaban a 45 min sin ganador |
+| 2026-12-20 | Sonido sintetizado con Web Audio, sin archivos, y botón de silencio en la barra | Nada que licenciar y casi nada que descargar. El audio arranca tras el primer toque, como piden los navegadores |
+| 2026-12-20 | Fuego, humo y polvo con motas instanciadas (dos dibujos en total), solo donde el jugador ve y cerca de la cámara | No revela nada de la niebla y cabe en el presupuesto |

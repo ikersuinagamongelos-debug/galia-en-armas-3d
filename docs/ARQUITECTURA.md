@@ -78,7 +78,7 @@ src/
     tropas/  hornear.ts  multitud.ts     ya creados y probados
              modelos.ts (carga los GLB)  material.ts (color de bando y metal)
              estado.ts (animación y nivel de detalle)  soldados.ts (dibuja todas)  marcas.ts
-    efectos/  flechas.ts  anillos.ts (tropas elegidas)  polvo.ts  fuego.ts  estandartes.ts
+    efectos/  flechas.ts  anillos.ts (tropas elegidas)  particulas.ts (fuego, humo, polvo, rayo)
   ui/
     interfaz.ts (lo junta todo)  contexto.ts (lo que la interfaz lee y manda)  dom.ts  iconos.ts
     barra.ts  minimapa.ts  aviso.ts  menu.ts  consejos.ts  sonido.ts  estilo.css
