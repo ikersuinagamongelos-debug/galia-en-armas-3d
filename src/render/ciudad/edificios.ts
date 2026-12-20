@@ -3,6 +3,7 @@ import { EDIFICIOS } from '../../data/edificios';
 import type { Edificio } from '../../sim/mundo';
 import { alturaEn, type Terreno } from '../../sim/nav/rejilla';
 import { Piezas } from './geometria';
+import type { ModelosEdificios } from './modelosEdificios';
 
 const R = { muro: '#d8cdb4', piedra: '#a89c86', teja: '#9b4a30', columna: '#e6dcc6', madera: '#6a4b2e', paja: '#a8904f', barro: '#9c8462', oscuro: '#3d2c1d', metal: '#5b5b5b' };
 
@@ -81,9 +82,13 @@ function edificio(P: Piezas, e: Edificio, y: number, romano: boolean): void {
   }
 }
 
-/** Todos los edificios de un lugar en una geometría. */
-export function mallaEdificios(t: Terreno, edificios: Edificio[], romano: boolean): THREE.BufferGeometry {
+/** Todos los edificios de un lugar en una geometría. Usa el modelo de Blender si lo hay; si no, el de cajas. Destruido: bajo y quemado. */
+export function mallaEdificios(t: Terreno, edificios: Edificio[], romano: boolean, modelos?: ModelosEdificios): THREE.BufferGeometry {
   const P = new Piezas();
-  for (const e of edificios) edificio(P, e, alturaEn(t, e.x, e.z), romano);
+  for (const e of edificios) {
+    const g = modelos?.get(`${romano ? 'roma' : 'galo'}_${e.tipo}`), y = alturaEn(t, e.x, e.z), roto = e.vida <= 0;
+    if (g) P.meterModelo(g, e.x, y, e.z, e.giro, roto ? 0.35 : 1, roto ? 0.3 : 1);
+    else edificio(P, e, y, romano);
+  }
   return P.geometria();
 }

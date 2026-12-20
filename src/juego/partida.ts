@@ -14,6 +14,7 @@ import { Ciudades } from '../render/ciudad/ciudades';
 import { Soldados } from '../render/tropas/soldados';
 import { Flechas } from '../render/efectos/flechas';
 import type { Modelos } from '../render/tropas/modelos';
+import type { ModelosEdificios } from '../render/ciudad/modelosEdificios';
 import type { Mundo } from '../sim/mundo';
 import type { OrdenDada } from '../sim/ordenes';
 import { darPaso } from '../sim/paso';
@@ -25,7 +26,7 @@ import { iniciarBucle, type Reloj } from './bucle';
 export interface Partida { mapa: Mapa; mundo: Mundo; dibujo: Dibujo; camara: ControlCamara; niebla: TexturaNiebla; ciudades: Ciudades; soldados: Soldados; flechas: Flechas; reloj: Reloj; ordenes: OrdenDada[]; jugador: 0 | 1; control: Control }
 
 /** Une el mundo, el dibujo y la entrada. */
-export function iniciarPartida(mapa: Mapa, modelos: Modelos, lienzo: HTMLCanvasElement, jugador: 0 | 1 = 0, guardado?: Mundo): Partida {
+export function iniciarPartida(mapa: Mapa, modelos: Modelos, lienzo: HTMLCanvasElement, jugador: 0 | 1 = 0, guardado?: Mundo, edificios?: ModelosEdificios): Partida {
   const mundo = guardado ?? crearMundo(mapa.semilla, mapa.terreno, mapa.ciudades);
   if (!guardado) tropasIniciales(mundo);
   const dibujo = crearEscena(lienzo), { escena } = dibujo;
@@ -33,7 +34,7 @@ export function iniciarPartida(mapa: Mapa, modelos: Modelos, lienzo: HTMLCanvasE
   const suelo = new THREE.Mesh(mallaTerreno(mapa.terreno), materialTerreno());
   suelo.receiveShadow = true;
   escena.add(suelo, mallaAgua(mapa.terreno), crearArboles(mapa.terreno, mapa.arboles));
-  const niebla = new TexturaNiebla(), ciudades = new Ciudades(mundo, jugador), soldados = new Soldados(modelos), flechas = new Flechas(), anillos = new Anillos();
+  const niebla = new TexturaNiebla(), ciudades = new Ciudades(mundo, edificios), soldados = new Soldados(modelos), flechas = new Flechas(), anillos = new Anillos();
   escena.add(ciudades.grupo, soldados.grupo, flechas.malla, anillos.malla);
   const [cx, cz] = mapa.inicios[jugador]!;
   const camara = controlCamara(dibujo.camara, mapa.terreno, { x: cx, z: cz + 10, distancia: 150, giro: 0 });

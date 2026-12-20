@@ -73,7 +73,7 @@ src/
     escena.ts  camara.ts  luz.ts  calidad.ts  recursos.ts
     terreno/  malla.ts  material.ts      agua/  rio.ts
     vegetacion/  arboles.ts  hierba.ts   niebla/  textura.ts  aplicar.ts
-    ciudad/  muralla.ts  edificios.ts  danos.ts  escalas.ts
+    ciudad/  muralla.ts  edificios.ts (modelo o cajas)  modelosEdificios.ts (carga edificios.glb)  danos.ts  escalas.ts
     tropas/  hornear.ts  multitud.ts     ya creados y probados
              modelos.ts (carga los GLB)  material.ts (color de bando y metal)
              estado.ts (animación y nivel de detalle)  soldados.ts (dibuja todas)  marcas.ts
@@ -85,7 +85,7 @@ src/
     paneles/  lateral.ts (panel derecho)  edificio.ts (los 9 edificios)  mulas.ts  muralla.ts  cuentas.ts
               ordenes.ts (abajo a la derecha)  heroes.ts (retratos)
 tests/        una prueba por mecánica y por sistema
-tools/        blender/  shots/  revisar.mjs
+tools/        blender/ (edificios.py + obra.py: los 18 edificios)  shots/  revisar.mjs
 ```
 
 ## Reglas de código

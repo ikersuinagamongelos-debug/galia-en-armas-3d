@@ -1,6 +1,7 @@
 import { generarEnTrabajador } from './juego/generar';
 import { iniciarPartida } from './juego/partida';
 import { cargarModelos } from './render/tropas/modelos';
+import { cargarEdificios } from './render/ciudad/modelosEdificios';
 import { deTexto, leerGuardada } from './juego/guardar';
 import { aPantalla, tocarMundo } from './juego/seleccion';
 import { alturaPie } from './render/ciudad/adarve';
@@ -18,7 +19,7 @@ if (consulta.get('prueba') === 'multitud') {
 } else {
   // Con ?semilla o ?prueba se entra directo (capturas y pruebas); si no, menú de inicio.
   const directo = consulta.has('semilla') || consulta.has('prueba');
-  const modelosCargando = cargarModelos();
+  const modelosCargando = cargarModelos(), edificiosCargando = cargarEdificios();
   let jugador: 0 | 1 = consulta.get('bando') === '1' ? 1 : 0, semilla = Number(consulta.get('semilla') ?? 7), guardada = null as ReturnType<typeof leerGuardada>;
   if (!directo) {
     estado.hidden = true;
@@ -27,8 +28,8 @@ if (consulta.get('prueba') === 'multitud') {
     if (eleccion.seguir && g) { guardada = g; jugador = g.jugador; semilla = g.semilla; } else { jugador = eleccion.jugador; semilla = Math.floor(Math.random() * 1e6); }
   }
   estado.textContent = 'Generando el mapa…';
-  const [mapa, modelos] = await Promise.all([generarEnTrabajador(semilla), modelosCargando]);
-  const partida = iniciarPartida(mapa, modelos, lienzo, jugador, guardada ? deTexto(guardada.datos, semilla, mapa.terreno) : undefined);
+  const [mapa, modelos, edificios] = await Promise.all([generarEnTrabajador(semilla), modelosCargando, edificiosCargando]);
+  const partida = iniciarPartida(mapa, modelos, lienzo, jugador, guardada ? deTexto(guardada.datos, semilla, mapa.terreno) : undefined, edificios);
   const prueba = consulta.get('prueba');
   // Para las pruebas con toques: dónde cae en pantalla un punto del mundo.
   if (consulta.has('e2e')) Object.assign(window, { __galia: { partida, pantalla: (x: number, z: number, capa: 0 | 1 = 0, alto = 1) => aPantalla(partida.dibujo.camara, x, alturaPie(partida.mundo, x, z, capa) + alto, z), tocar: (x: number, y: number) => tocarMundo(partida.mundo, partida.dibujo.camara, x, y) } });

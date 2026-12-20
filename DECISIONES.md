@@ -50,3 +50,6 @@
 | 2026-12-20 | Guardado automático cada 30 s de juego en `localStorage`, con versión; la niebla se guarda comprimida por tramos | Una partida guardada ocupa unos cientos de KB |
 | 2026-12-20 | Las piezas de interfaz son clases pequeñas | Guardan sus elementos del DOM, como los recursos de la tarjeta gráfica en `render` |
 | 2026-12-20 | Mula sin destino ("Sacar una mula aquí") además de mula a otro lugar y ruta fija | Al empezar no hay otro lugar propio adonde mandarla |
+| 2026-12-20 | Edificios: un modelo por tipo y estilo (romano/galo) en `edificios.glb`, juntados en una malla por lugar; si el GLB no carga, cajas por código | Un dibujo por ciudad como antes; el juego no se rompe sin el archivo |
+| 2026-12-20 | El estilo de los edificios sale del dueño del lugar al abrir la partida | Al cargar una partida guardada, una ciudad conquistada cambia de estilo; se acepta |
+| 2026-12-20 | Edificio destruido: el mismo modelo bajo (30 %) y oscuro | Se ve de lejos sin otro modelo |
