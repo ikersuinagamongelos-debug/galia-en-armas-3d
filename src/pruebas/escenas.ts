@@ -1,3 +1,4 @@
+import type * as THREE from 'three';
 import type { Partida } from '../juego/partida';
 import { aplicar } from '../sim/aplicar';
 import { nuevaTropa } from '../sim/crear';
@@ -70,6 +71,19 @@ export async function ejecutar(nombre: string, p: Partida): Promise<void> {
     console.info('jinetes', j.map((t) => `${t.x.toFixed(0)},${t.z.toFixed(0)} ${t.postura}`).join(' '), 'centro', h.x.toFixed(0), h.z.toFixed(0));
     camara.ir(j.reduce((s, t) => s + t.x, 0) / j.length + 4, j.reduce((s, t) => s + t.z, 0) / j.length - 2);
     await new Promise((r) => setTimeout(r, 300));
+  }
+  if (nombre === 'medir') {
+    // Triángulos y dibujos en tres vistas: todo el mapa, la ciudad propia y el ejército de cerca.
+    const v = mundo.vision[jugador]!; v.fill(2); niebla.actualizar(v); p.ciudades.actualizar(v);
+    const h = [...mundo.tropas.values()].find((t) => t.bando === jugador && t.tipo === 'heroe')!, { render, escena } = p.dibujo;
+    for (const [nom, d, cx, cz] of [['mapa', 300, 256, 290], ['ciudad', 110, x, z], ['ejercito', 30, h.x, h.z]] as const) {
+      camara.estado.distancia = d; camara.ir(cx, cz);
+      for (let k = 0; k < 4; k++) await new Promise((r) => requestAnimationFrame(r)); // lo dibuja el bucle del juego, con sombras y todo
+      console.info('medida', nom, 'triangulos', render.info.render.triangles, 'dibujos', render.info.render.calls);
+    }
+    const partes: string[] = [];
+    escena.traverse((o) => { const mm = o as THREE.InstancedMesh; if (!mm.isMesh || !mm.visible) return; const g = mm.geometry, t = (g.index ? g.index.count : g.getAttribute('position').count) / 3 * (mm.isInstancedMesh ? mm.count : 1); if (t > 5000) partes.push(`${mm.name || mm.type}:${Math.round(t / 1000)}k${mm.castShadow ? 's' : ''}`); });
+    console.info('partes', partes.join(' '));
   }
   if (nombre === 'partida') await (await import('./partidaAuto')).partidaAuto(p);
   if (nombre === 'fuego') {

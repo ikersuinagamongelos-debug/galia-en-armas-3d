@@ -44,3 +44,26 @@ export function mallaTerreno(t: Terreno): THREE.BufferGeometry {
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   return g;
 }
+
+/**
+ * Parte la malla del terreno en n×n trozos que comparten los vértices: la cámara descarta los que no ve.
+ * Cada trozo lleva su propia esfera, porque la que calcula Three.js abarcaría todo el mapa.
+ */
+export function trozosTerreno(g: THREE.BufferGeometry, n = 4): THREE.BufferGeometry[] {
+  const idx = g.index!.array, pos = g.attributes.position!.array, lado = (N - 1) / n, trozos: THREE.BufferGeometry[] = [];
+  for (let tj = 0; tj < n; tj++) for (let ti = 0; ti < n; ti++) {
+    const sub: number[] = [];
+    let bajo = Infinity, alto = -Infinity;
+    for (let j = tj * lado; j < (tj + 1) * lado; j++) for (let i = ti * lado; i < (ti + 1) * lado; i++) {
+      const q = (j * (N - 1) + i) * 6;
+      for (let k = 0; k < 6; k++) { const v = idx[q + k]!; sub.push(v); const y = pos[v * 3 + 1]!; if (y < bajo) bajo = y; if (y > alto) alto = y; }
+    }
+    const t = new THREE.BufferGeometry();
+    for (const [nombre, a] of Object.entries(g.attributes)) t.setAttribute(nombre, a);
+    t.setIndex(sub);
+    const m = lado * 2, c = new THREE.Vector3((ti + 0.5) * m, (bajo + alto) / 2, (tj + 0.5) * m);
+    t.boundingSphere = new THREE.Sphere(c, Math.hypot(m / 2, m / 2, (alto - bajo) / 2));
+    trozos.push(t);
+  }
+  return trozos;
+}

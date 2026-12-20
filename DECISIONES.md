@@ -71,3 +71,4 @@
 | 2026-12-20 | Portada: el mapa 3 con la ciudad romana detrás del menú, en un lienzo aparte que se borra al empezar | Enseña el juego desde el primer segundo sin mezclar su estado con el de la partida |
 | 2026-12-20 | La IA solo cuenta una puerta si delante hay tierra a la que se llega; tras dos ataques fallidos a una ciudad la deja 10 min | Había puertas que daban al río: la IA las rompía y se quedaba esperando dentro de la muralla |
 | 2026-12-20 | La IA no se retira si lo que tiene delante es aún más flojo | Se retiraba ganando y la ciudad se recuperaba |
+| 2026-12-20 | Terreno y árboles en 4×4 trozos, sombra que sigue a la cámara y árboles simples sin sombra de lejos (más de 170 m) | Medido: de 660.000 a 345.000 triángulos con el mapa entero, 352.000 en la ciudad y 265.000 con el ejército de cerca; de 50 a 88 dibujos. Cabe en el presupuesto de 400.000 y 150 |

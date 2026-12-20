@@ -1,12 +1,12 @@
 import type { Mapa } from '../gen/mapa';
 import { controlCamara, type ControlCamara } from '../render/camara';
 import { crearEscena, type Dibujo } from '../render/escena';
-import { crearLuz } from '../render/luz';
+import { crearLuz, seguirSol } from '../render/luz';
 import { mallaAgua } from '../render/agua/rio';
 import { TexturaNiebla } from '../render/niebla/textura';
-import { mallaTerreno } from '../render/terreno/malla';
+import { mallaTerreno, trozosTerreno } from '../render/terreno/malla';
 import { materialTerreno } from '../render/terreno/material';
-import { crearArboles } from '../render/vegetacion/arboles';
+import { crearArboles, detalleArboles } from '../render/vegetacion/arboles';
 import * as THREE from 'three';
 import { crearMundo, tropasIniciales } from '../sim/crear';
 import { aplicar } from '../sim/aplicar';
@@ -35,10 +35,9 @@ export function iniciarPartida(mapa: Mapa, modelos: Modelos, lienzo: HTMLCanvasE
   const mundo = guardado ?? crearMundo(mapa.semilla, mapa.terreno, mapa.ciudades);
   if (!guardado) tropasIniciales(mundo);
   const dibujo = crearEscena(lienzo), { escena } = dibujo;
-  crearLuz(escena);
-  const suelo = new THREE.Mesh(mallaTerreno(mapa.terreno), materialTerreno());
-  suelo.receiveShadow = true;
-  escena.add(suelo, mallaAgua(mapa.terreno), crearArboles(mapa.terreno, mapa.arboles));
+  const sol = crearLuz(escena), matSuelo = materialTerreno(), arboles = crearArboles(mapa.terreno, mapa.arboles);
+  for (const g of trozosTerreno(mallaTerreno(mapa.terreno))) { const s = new THREE.Mesh(g, matSuelo); s.receiveShadow = true; escena.add(s); }
+  escena.add(mallaAgua(mapa.terreno), arboles);
   const niebla = new TexturaNiebla(), ciudades = new Ciudades(mundo, edificios), soldados = new Soldados(modelos), flechas = new Flechas(), anillos = new Anillos(), particulas = new Particulas();
   escena.add(ciudades.grupo, soldados.grupo, flechas.malla, anillos.malla, particulas.grupo);
   const [cx, cz] = mapa.inicios[jugador]!;
@@ -71,6 +70,12 @@ export function iniciarPartida(mapa: Mapa, modelos: Modelos, lienzo: HTMLCanvasE
     sonido.oir(mundo, ev, jugador, camara.estado);
     if (mundo.paso % 5 === 0) refrescar();
     if (mundo.paso % (30 * 20) === 0 && mundo.ganador === null) guardarPartida(mundo, jugador); // guardado automático cada 30 s de juego
-  }, () => { const t = performance.now() / 1000; soldados.actualizar(mundo, jugador, dibujo.camara, t); flechas.actualizar(t); particulas.actualizar(mundo, jugador, camara.estado, t); anillos.actualizar(mundo, control.ctx.seleccion); dibujo.render.render(escena, dibujo.camara); });
+  }, () => {
+    const t = performance.now() / 1000, c = camara.estado;
+    seguirSol(sol, c.x, c.z, c.distancia);
+    detalleArboles(arboles, c.distancia > 170); // de lejos: árboles simples y sin sombra, casi no se nota y cuesta mucho
+    soldados.actualizar(mundo, jugador, dibujo.camara, t); flechas.actualizar(t); particulas.actualizar(mundo, jugador, c, t); anillos.actualizar(mundo, control.ctx.seleccion);
+    dibujo.render.render(escena, dibujo.camara);
+  });
   return p;
 }
