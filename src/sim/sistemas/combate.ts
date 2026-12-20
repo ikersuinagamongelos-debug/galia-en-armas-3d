@@ -62,10 +62,11 @@ export function combate(m: Mundo, ev: Evento[]): void {
       if (a.ruta.length && a.postura !== 'mover') a.ruta = [];
       a.rumbo = Math.atan2(d.x - a.x, d.z - a.z);
       if (a.recarga <= 0) { golpear(m, a, d, ev); a.recarga = Math.round(TROPAS[a.tipo].recarga * 20); }
-    } else if (a.postura === 'aguantar' || a.postura === 'guarnicion' || a.capa === 1 || dist > TROPAS[a.tipo].vision * 1.5) {
+    } else if (a.postura === 'aguantar' || a.postura === 'guarnicion' || (a.capa === 1 && (TROPAS[a.tipo].alcance > 5 || d.capa === 0)) || dist > TROPAS[a.tipo].vision * 1.5) {
       a.objetivo = 0;
     } else if ((m.paso + a.id) % COMBATE.perseguirCada === 0 || !a.ruta.length) {
-      a.ruta = [d.x, d.z, 0];
+      a.ruta = a.capa === 1 ? planear(m, a, d.x, d.z, 1) : [d.x, d.z, 0]; // en el adarve, por el adarve
+      if (!a.ruta.length) a.objetivo = 0;
     }
   }
 }

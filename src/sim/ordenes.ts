@@ -5,7 +5,7 @@ export type Orden =
   | { tipo: 'mover' | 'avanzar' | 'patrullar'; tropas: number[]; x: number; z: number; capa?: Capa }
   | { tipo: 'atacar' | 'entrar'; tropas: number[]; objetivo: number }
   | { tipo: 'capturar'; tropas: number[]; lugar: number }
-  | { tipo: 'guarnecer'; tropas: number[]; pieza: number }
+  | { tipo: 'guarnecer' | 'escalar'; tropas: number[]; pieza: number }
   | { tipo: 'aguantar' | 'retirar' | 'soltar'; tropas: number[] }
   | { tipo: 'unir'; tropas: number[]; heroe: number }
   | { tipo: 'formar'; heroe: number; formacion: 'linea' | 'bloque' | 'alas' }

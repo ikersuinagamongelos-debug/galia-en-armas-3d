@@ -16,7 +16,7 @@ export interface LugarInicial {
 }
 
 export function nuevoLugar(m: Mundo, tipo: TipoLugar, nombre: string, bando: Bando, x: number, z: number, radio: number): Lugar {
-  const l: Lugar = { id: m.siguienteId++, tipo, nombre, bando, x, z, radio, oro: 0, comida: 0, poblacion: 0, poblacionMax: 0, lealtad: 100, edificios: [], muralla: [], cola: [], ruta: null, tomado: false, emplazamiento: 'llano', escaleras: [] };
+  const l: Lugar = { id: m.siguienteId++, tipo, nombre, bando, x, z, radio, oro: 0, comida: 0, poblacion: 0, poblacionMax: 0, lealtad: 100, edificios: [], muralla: [], cola: [], ruta: null, tomado: false, emplazamiento: 'llano', escaleras: [], escalas: [] };
   m.lugares.push(l);
   return l;
 }

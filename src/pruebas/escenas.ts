@@ -43,12 +43,14 @@ export async function ejecutar(nombre: string, p: Partida): Promise<void> {
     const v = mundo.vision[jugador]!; v.fill(2); niebla.actualizar(v); p.ciudades.actualizar(v);
     aplicar(mundo, { bando: jugador, orden: { tipo: 'atacar', tropas: ariete, objetivo: puerta.id } });
     aplicar(mundo, { bando: jugador, orden: { tipo: 'avanzar', tropas: arqueros, x: mx + ux * 18, z: mz + uz * 18 } });
-    aplicar(mundo, { bando: jugador, orden: { tipo: 'aguantar', tropas: infantes } });
+    const tramo = l.muralla.filter((q) => q.clase === 'tramo').sort((a, b) => Math.hypot(a.ax - mx, a.az - mz) - Math.hypot(b.ax - mx, b.az - mz)).slice(1, 6).sort((a, b) => Math.hypot(b.bx - b.ax, b.bz - b.az) - Math.hypot(a.bx - a.ax, a.bz - a.az))[0]!;
+    aplicar(mundo, { bando: jugador, orden: { tipo: 'escalar', tropas: infantes.slice(0, 6), pieza: tramo.id } });
+    aplicar(mundo, { bando: jugador, orden: { tipo: 'aguantar', tropas: infantes.slice(6) } });
     let fl = 0;
-    for (let i = 0; i < 20 * 8; i++) fl += darPaso(mundo, [], aplicar).filter((e) => e.tipo === 'flecha').length;
-    camara.estado.distancia = 38; camara.estado.giro = Math.atan2(ux, uz); camara.ir(mx + ux * 10, mz + uz * 10);
+    for (let i = 0; i < 20 * 19; i++) fl += darPaso(mundo, [], aplicar).filter((e) => e.tipo === 'flecha').length;
+    camara.estado.distancia = 32; camara.estado.giro = Math.atan2(ux, uz); const e = l.escalas[0]; camara.ir(((e?.x ?? mx) * 2 + mx) / 3 + ux * 6, ((e?.z ?? mz) * 2 + mz) / 3 + uz * 6);
     await new Promise((res) => setTimeout(res, 1200));
-    console.info('asedio', l.nombre, 'flechas', fl, 'centinelas', [...mundo.tropas.values()].filter((t) => t.capa === 1).map((t) => Math.round(t.vida)).join(','), 'en vuelo', p.flechas.enVuelo, 'puerta', Math.round(puerta.vida), '/', puerta.vidaMax, JSON.stringify(p.soldados.cuenta));
+    console.info('asedio', l.nombre, 'puertaXZ', mx.toFixed(0), mz.toFixed(0), 'escalaXZ', e?.x.toFixed(0), e?.z.toFixed(0), 'mios', [...mundo.tropas.values()].filter((t) => t.capa === 1 && t.bando === jugador).map((t) => t.x.toFixed(0) + ',' + t.z.toFixed(0)).join(' '), 'flechas', fl, 'centinelas', [...mundo.tropas.values()].filter((t) => t.capa === 1).map((t) => Math.round(t.vida)).join(','), 'en vuelo', p.flechas.enVuelo, 'escalas', JSON.stringify(l.escalas.map((e) => e.falta)), 'arriba', [...mundo.tropas.values()].filter((t) => t.capa === 1 && t.bando === jugador).length, 'puerta', Math.round(puerta.vida), '/', puerta.vidaMax, JSON.stringify(p.soldados.cuenta));
   }
   if (nombre === 'todo') { p.reloj.pausa = true; mundo.vision[jugador]!.fill(2); niebla.actualizar(mundo.vision[jugador]!); p.ciudades.actualizar(mundo.vision[jugador]!); camara.estado.distancia = 300; camara.ir(256, 290); }
 }

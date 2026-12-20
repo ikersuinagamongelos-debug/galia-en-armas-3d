@@ -16,7 +16,7 @@ const lugarMio = (m: Mundo, o: OrdenDada, id: number): Lugar | string => {
 export function aplicar(m: Mundo, o: OrdenDada): string {
   const q = o.orden;
   switch (q.tipo) {
-    case 'mover': case 'avanzar': case 'patrullar': case 'atacar': case 'entrar': case 'capturar': case 'guarnecer': case 'retirar': case 'explorar': case 'unir': case 'aguantar':
+    case 'mover': case 'avanzar': case 'patrullar': case 'atacar': case 'entrar': case 'capturar': case 'guarnecer': case 'escalar': case 'retirar': case 'explorar': case 'unir': case 'aguantar':
       return mandarTropas(m, { bando: o.bando, orden: q });
     case 'soltar':
       return sacar(m, o, q.tropas) ? '' : mandarTropas(m, { bando: o.bando, orden: q });

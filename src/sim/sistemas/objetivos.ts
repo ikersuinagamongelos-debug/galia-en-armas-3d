@@ -14,10 +14,10 @@ export const alcanceDe = (t: Tropa, extra = 1): number => TROPAS[t.tipo].alcance
 export function objetivos(m: Mundo, _ev: Evento[]): void {
   for (const t of m.tropas.values()) {
     if (t.objetivo || t.dentro || PACIFICOS.has(t.tipo) || (m.paso + t.id) % COMBATE.buscarCada) continue;
-    if (t.postura === 'mover' || t.postura === 'entrar' || t.postura === 'capturar' && t.ruta.length) continue;
-    const quieto = t.postura === 'aguantar' || t.postura === 'guarnicion' || t.capa === 1;
-    const radio = quieto ? alcanceDe(t) : t.bando === 2 ? 18 : TROPAS[t.tipo].vision;
+    if (t.postura === 'mover' || t.postura === 'entrar' || t.postura === 'escalar' || t.postura === 'capturar' && t.ruta.length) continue;
     const cuerpo = TROPAS[t.tipo].alcance < 5;
+    const quieto = t.postura === 'aguantar' || t.postura === 'guarnicion' || (t.capa === 1 && !cuerpo); // a pie en el adarve (tras escalar) sí persigue
+    const radio = quieto ? alcanceDe(t) : t.bando === 2 ? 18 : TROPAS[t.tipo].vision;
     let mejor: Tropa | null = null, dm = Infinity;
     cerca(m, t.x, t.z, radio, (o, d) => {
       if (!enemigos(t, o) || o.tipo === 'mula' || d >= dm || !seVe(m, t.bando, o, d)) return;

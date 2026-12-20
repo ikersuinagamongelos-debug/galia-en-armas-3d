@@ -7,6 +7,7 @@ import { puntoCaptura } from './sistemas/captura';
 import { lanzar } from './sistemas/curar';
 import { huecosFormacion, unir } from './sistemas/formacion';
 import { puedeRomper, sitioContraPieza } from './sistemas/asedio';
+import { escalaEn, puedeEscalar } from './sistemas/escalas';
 
 /** Huecos alrededor del destino para que un grupo no se amontone: espiral de 1,6 m. */
 export function hueco(k: number): [number, number] {
@@ -94,6 +95,17 @@ export function mandarTropas(m: Mundo, o: OrdenDada & { orden: Extract<Orden, { 
         if (r.length) { t.ruta = r; t.destino = [px, pz, 1]; t.postura = 'guarnicion'; t.objetivo = 0; bien++; }
       });
       return bien ? '' : 'No hay escalera hasta ese tramo';
+    }
+    case 'escalar': {
+      const x = m.nav.piezas.get(q.pieza);
+      if (!x || x.p.clase !== 'tramo') return 'Las escalas se apoyan en un tramo de muralla';
+      if (x.l.bando === o.bando) return 'Esa muralla es tuya';
+      if (x.p.vida <= 0) return 'Ahí ya hay una brecha';
+      const sirven = ts.filter(puedeEscalar);
+      if (!sirven.length) return 'Solo la infantería lleva escalas';
+      const e = escalaEn(x.l, x.p, sirven[0]!);
+      for (const t of sirven) { t.postura = 'escalar'; t.toma = x.p.id; t.objetivo = 0; t.destino = null; t.ruta = e.falta > 0 ? [e.x, e.z, 0] : planear(m, t, e.tx, e.tz, 1); }
+      return '';
     }
     case 'retirar': {
       const casa = m.lugares.filter((l) => l.bando === o.bando && l.tipo === 'ciudad').sort((a, b) => Math.hypot(a.x - ts[0]!.x, a.z - ts[0]!.z) - Math.hypot(b.x - ts[0]!.x, b.z - ts[0]!.z))[0];

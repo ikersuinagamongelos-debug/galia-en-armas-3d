@@ -110,3 +110,18 @@ test('R4 se conquista una ciudad de principio a fin: arqueros, ariete, brecha, c
   correr(m, 20 * 240, () => l.bando === 0);
   expect(l.bando).toBe(0);
 }, 120000);
+
+test('R4 con escalas la infantería sube al adarve y vence a los arqueros de arriba', () => {
+  const m = crearMundo(mapa.semilla, mapa.terreno, mapa.ciudades), l = ciudad(m, 1);
+  // Un tramo cerca de la puerta, pero no pegado a ella: por fuera se llega andando.
+  const [gx, gz] = medio(l.muralla.find((p) => p.clase === 'puerta')!);
+  const tramo = l.muralla.filter((p) => p.clase === 'tramo').sort((a, b) => Math.hypot(medio(a)[0] - gx, medio(a)[1] - gz) - Math.hypot(medio(b)[0] - gx, medio(b)[1] - gz))[2]!;
+  const arriba = aLaMuralla(m, l, tramo, 3);
+  const [x, z] = fuera(l, tramo, 12), infantes = grupo(m, 'infanteria', 0, 8, x, z);
+  expect(aplicar(m, { bando: 0, orden: { tipo: 'escalar', tropas: ids(infantes), pieza: tramo.id } })).toBe('');
+  correr(m, 20 * 30, () => l.escalas.some((e) => e.falta <= 0));
+  expect(l.escalas.find((e) => e.pieza === tramo.id)?.falta).toBe(0);
+  correr(m, 20 * 90, () => !vivas(arriba));
+  expect(infantes.some((t) => t.vida > 0 && t.capa === 1)).toBe(true);
+  expect(vivas(arriba)).toBe(0);
+});

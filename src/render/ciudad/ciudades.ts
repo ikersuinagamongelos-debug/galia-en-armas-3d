@@ -5,8 +5,9 @@ import { conNiebla } from '../niebla/aplicar';
 import { mallaEdificios } from './edificios';
 import { mallaMuralla } from './muralla';
 import { mallaLugar } from './lugares';
+import { firmaEscalas, mallaEscalas } from './escalas';
 
-interface Dibujado { l: Lugar; muro: THREE.Mesh | null; casas: THREE.Mesh; firma: string }
+interface Dibujado { l: Lugar; muro: THREE.Mesh | null; casas: THREE.Mesh; firma: string; escalas: THREE.Mesh | null; firmaEscalas: string }
 
 /** Murallas y edificios de todos los lugares. Un lugar sin explorar no se dibuja. Se rehace al cambiar una pieza. */
 export class Ciudades {
@@ -19,7 +20,7 @@ export class Ciudades {
       const casas = new THREE.Mesh(propia ?? mallaEdificios(m.terreno, l.edificios, l.bando === 0 && jugador >= 0), this.mat);
       casas.castShadow = casas.receiveShadow = true;
       this.grupo.add(casas);
-      const d: Dibujado = { l, muro: null, casas, firma: '' };
+      const d: Dibujado = { l, muro: null, casas, firma: '', escalas: null, firmaEscalas: '' };
       this.rehacerMuro(d);
       this.lista.push(d);
     }
@@ -33,6 +34,15 @@ export class Ciudades {
     d.muro.castShadow = d.muro.receiveShadow = true;
     this.grupo.add(d.muro);
   }
+  private rehacerEscalas(d: Dibujado): void {
+    d.firmaEscalas = firmaEscalas(d.l);
+    if (d.escalas) { this.grupo.remove(d.escalas); d.escalas.geometry.dispose(); d.escalas = null; }
+    const g = mallaEscalas(this.m, d.l);
+    if (!g) return;
+    d.escalas = new THREE.Mesh(g, this.mat);
+    d.escalas.castShadow = true;
+    this.grupo.add(d.escalas);
+  }
   /** Cuatro veces por segundo basta: visibilidad según la niebla del jugador y cambios en la muralla. */
   actualizar(vision: Uint8Array): void {
     for (const d of this.lista) {
@@ -40,6 +50,8 @@ export class Ciudades {
       d.casas.visible = visto;
       if (d.muro) d.muro.visible = visto;
       if (this.firma(d.l) !== d.firma) this.rehacerMuro(d);
+      if (firmaEscalas(d.l) !== d.firmaEscalas) this.rehacerEscalas(d);
+      if (d.escalas) d.escalas.visible = visto;
     }
   }
 }

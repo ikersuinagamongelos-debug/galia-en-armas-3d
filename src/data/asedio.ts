@@ -8,6 +8,8 @@ export const ASEDIO = {
   torre: { alcance: 28, dano: 7, recarga: 2.5 },
   /** Los puestos disparan una flecha por cada tropa suya cerca, hasta 'max'. */
   puesto: { alcance: 24, dano: 5, recarga: 2.5, max: 4 },
+  /** Escala de asalto: segundos que tardan en apoyarla al pie del tramo y quién puede llevarla. */
+  escala: { segundos: 8, puedenLlevar: ['infanteria', 'lancero', 'elite', 'heroe'] as string[] },
   /** Oro por punto de vida al reparar; mejorar cuesta el 'coste' del nivel por cada pieza, dividido por esto. */
   oroPorVida: 0.4, piezasPorCoste: 8,
 };

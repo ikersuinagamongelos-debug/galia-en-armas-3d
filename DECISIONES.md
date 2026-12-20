@@ -39,3 +39,5 @@
 | 2026-12-20 | Las torres en pie disparan solas (28 m, cada 2,5 s) y los puestos, una flecha por cada tropa suya cerca, hasta 4 | `ciudad.md` y A11 |
 | 2026-12-20 | Mejorar la muralla sube toda la ciudad un nivel a la vez y pide un taller; reparar lo deja todo como nuevo, brechas incluidas, a 0,4 de oro por punto de vida | Una sola orden clara por ciudad, sin elegir pieza a pieza en una pantalla de móvil |
 | 2026-12-20 | Las flechas se dibujan un 50 % más largas y claras de lo real | A la distancia de juego una flecha real no se ve |
+| 2026-12-20 | Escalas sí (no se recortan): la infantería las apoya en medio de un tramo en 8 s mientras alguien la sujete al pie; luego suben al adarve y luchan arriba. Se pierden si cae el tramo o se toma la ciudad. Los defensores no las tiran todavía | Había tiempo. En medio del tramo para que no queden dentro de las torres |
+| 2026-12-20 | La infantería que ha subido al adarve persigue por el adarve a los enemigos de arriba; los arqueros de guarnición siguen sin moverse | Si no, quien escalaba se quedaba quieto junto a la escala |

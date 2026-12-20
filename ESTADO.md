@@ -2,9 +2,9 @@
 
 - **Inicio de las 6 horas:** 2026-12-20 00:00 UTC (fin previsto 06:00 UTC)
 - **Bloque actual:** 5
-- **Funciona:** terreno procedural con ríos, vados, cañón y bosques (50 semillas válidas), cámara táctil, agua básica, las dos nieblas dentro de los materiales (`?prueba=niebla`, `?prueba=todo`), soldados romanos y galos animados en el juego, con 8 tipos, 3 niveles de detalle y animación según lo que hacen (`?prueba=multitud`, `?prueba=multitud&lamina=roma`, `?prueba=tropas`), ciudades de colina, meandro, cañón y llano con murallas en escalón, torres, puertas, escaleras y 9 tipos de edificio (`?prueba=ciudad0`..`ciudad3`), rutas por campos con puertas y adarve con escaleras, todas las mecánicas A1-A16 en `src/sim` con su prueba y una partida simulada de 10 minutos, asedio con ariete, brechas, torres que disparan, mejora y reparación de muralla, y una ciudad conquistada de principio a fin en `tests/asedio.test.ts` (`?prueba=asedio` para verlo)
-- **Falta:** caballería a caballo y ariete con modelo propio, escalas de asalto, interfaz, IA, caminos y puentes, foso
-- **Siguiente paso:** escalas de asalto (bloque 5, opcional); después `plan/bloque-6.md`
+- **Funciona:** terreno procedural con ríos, vados, cañón y bosques (50 semillas válidas), cámara táctil, agua básica, las dos nieblas dentro de los materiales (`?prueba=niebla`, `?prueba=todo`), soldados romanos y galos animados en el juego, con 8 tipos, 3 niveles de detalle y animación según lo que hacen (`?prueba=multitud`, `?prueba=multitud&lamina=roma`, `?prueba=tropas`), ciudades de colina, meandro, cañón y llano con murallas en escalón, torres, puertas, escaleras y 9 tipos de edificio (`?prueba=ciudad0`..`ciudad3`), rutas por campos con puertas y adarve con escaleras, todas las mecánicas A1-A16 en `src/sim` con su prueba y una partida simulada de 10 minutos, asedio con ariete, escalas, brechas, torres que disparan, mejora y reparación de muralla, y una ciudad conquistada de principio a fin en `tests/asedio.test.ts` (`?prueba=asedio` para verlo)
+- **Falta:** caballería a caballo y ariete con modelo propio, que los defensores tiren las escalas, interfaz, IA, caminos y puentes, foso
+- **Siguiente paso:** `plan/bloque-6.md`
 
 ## Registro
 | Hora | Bloque | Qué se ha hecho | Qué queda |
@@ -14,4 +14,4 @@
 | 00:24 | 2 | Emplazamientos, trazado, muralla, puertas, escaleras, edificios, navegación de dos capas y pruebas | Caminos y puentes sin hacer; foso sin hacer |
 | 00:41 | 3 | Economía, población, reclutas, ración, mulas, captura, héroes, formaciones, niveles, combate, curas, magia, neutrales, puestos, victoria y órdenes | Germanos de campamento simples; A11 sin disparos de puesto |
 | 01:08 | 4 | Legionario completo y luego el resto: 8 tipos por bando con equipo de hacia el 52 a. C., 8 animaciones de CMU, 3 niveles, color de bando, soldados instanciados en el juego, láminas | Muñeca rígida: la espada no se dobla en el golpe; sin caballo; los pies que patinan no se pueden ver en una captura fija |
-| 01:20 | 5 | Ariete, brechas, torres y puestos que disparan, mejorar y reparar muralla, flechas dibujadas, 5 pruebas de asedio con la conquista completa | Escalas (se intentan ahora, hay tiempo); el ariete se ve como una mula |
+| 01:20 | 5 | Ariete, brechas, torres y puestos que disparan, mejorar y reparar muralla, flechas dibujadas, 5 pruebas de asedio con la conquista completa | Escalas hechas después (01:30). El ariete se ve como una mula; los defensores no tiran escalas |

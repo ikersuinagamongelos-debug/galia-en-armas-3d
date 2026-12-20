@@ -11,6 +11,7 @@ import { vecinos } from './vecinos';
 import { captura } from './sistemas/captura';
 import { combate } from './sistemas/combate';
 import { asedio } from './sistemas/asedio';
+import { escalas } from './sistemas/escalas';
 import { defensas } from './sistemas/defensas';
 import { curar } from './sistemas/curar';
 import { ejercitos } from './sistemas/formacion';
@@ -24,7 +25,7 @@ import { vision } from './sistemas/vision';
 export type Sistema = (m: Mundo, ev: Evento[]) => void;
 /** Orden fijo de los sistemas. Añádelos aquí según se creen; el orden importa para que la partida se repita igual. */
 export const SISTEMAS: Sistema[] = [
-  vecinos, ejercitos, movimiento, separacion, objetivos, combate, asedio, defensas, curar, racion,
+  vecinos, ejercitos, movimiento, separacion, objetivos, combate, asedio, escalas, defensas, curar, racion,
   produccion, poblacion, reclutar, mulas, captura, neutrales, vision, victoria,
 ];
 

@@ -2,7 +2,7 @@
 export type Evento =
   | { tipo: 'golpe' | 'muerte' | 'nivel' | 'cura'; tropa: number }
   | { tipo: 'flecha'; desde: [number, number, number]; hasta: [number, number, number] } // x, capa, z
-  | { tipo: 'brecha' | 'danada' | 'mejorada'; pieza: number }
+  | { tipo: 'brecha' | 'danada' | 'mejorada' | 'escala'; pieza: number }
   | { tipo: 'reclutada'; tropa: number; lugar: number }
   | { tipo: 'capturado' | 'atacado'; lugar: number; por: number }
   | { tipo: 'hambre'; tropas: number }

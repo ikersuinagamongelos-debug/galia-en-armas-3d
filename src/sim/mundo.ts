@@ -8,7 +8,7 @@ export type TipoTropa = 'infanteria' | 'arquero' | 'lancero' | 'elite' | 'caball
 import type { TipoEdificio } from '../data/edificios';
 export type { TipoEdificio };
 export type TipoLugar = 'ciudad' | 'aldea' | 'puesto' | 'campamento' | 'ruina';
-export type Postura = 'quieto' | 'mover' | 'avanzar' | 'atacar' | 'capturar' | 'aguantar' | 'patrullar' | 'guarnicion' | 'entrar';
+export type Postura = 'quieto' | 'mover' | 'avanzar' | 'atacar' | 'capturar' | 'aguantar' | 'patrullar' | 'guarnicion' | 'entrar' | 'escalar';
 
 export interface Tropa {
   id: number; tipo: TipoTropa; bando: Bando;
@@ -28,6 +28,8 @@ export interface Tropa {
 export type Recurso = 'oro' | 'comida';
 export interface Edificio { id: number; tipo: TipoEdificio; x: number; z: number; giro: number; vida: number; vidaMax: number; dentro: number[] }
 export interface PiezaMuralla { id: number; clase: 'tramo' | 'torre' | 'puerta'; ax: number; az: number; bx: number; bz: number; nivel: 1 | 2 | 3; vida: number; vidaMax: number; abierta: boolean }
+/** Escala de asalto: pie fuera de la muralla, llegada al adarve y pasos que faltan para que quede apoyada. */
+export interface Escala { bando: Bando; pieza: number; x: number; z: number; tx: number; tz: number; falta: number }
 export interface Pedido { que: string; resta: number; coste: number }
 export interface Lugar {
   id: number; tipo: TipoLugar; nombre: string; bando: Bando; x: number; z: number; radio: number;
@@ -35,6 +37,7 @@ export interface Lugar {
   edificios: Edificio[]; muralla: PiezaMuralla[]; cola: Pedido[]; ruta: { hasta: number; recurso: Recurso } | null;
   tomado: boolean; // ya capturado alguna vez (premio de la primera captura)
   emplazamiento: string; escaleras: [number, number, number, number][]; // escalera: base en el suelo de dentro y llegada al adarve
+  escalas: Escala[]; // escalas de asalto que el enemigo apoya por fuera
 }
 export interface Mundo {
   semilla: number; paso: number; siguienteId: number; azar: number; // azar: estado del generador, para que la partida se repita igual

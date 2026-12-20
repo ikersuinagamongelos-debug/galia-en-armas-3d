@@ -65,13 +65,13 @@ src/
       movimiento.ts  separacion.ts  objetivos.ts  combate.ts  flechas.ts
       racion.ts  produccion.ts  poblacion.ts  mulas.ts  reclutar.ts  mejoras.ts
       captura.ts  experiencia.ts  heroes.ts  formacion.ts  curar.ts
-      defensas.ts  asedio.ts  vision.ts  neutrales.ts  victoria.ts
+      defensas.ts  asedio.ts  escalas.ts  vision.ts  neutrales.ts  victoria.ts
     ia/  cerebro.ts  explorar.ts  economia.ts  ejercito.ts  defender.ts  asediar.ts
   render/
     escena.ts  camara.ts  luz.ts  calidad.ts  recursos.ts
     terreno/  malla.ts  material.ts      agua/  rio.ts
     vegetacion/  arboles.ts  hierba.ts   niebla/  textura.ts  aplicar.ts
-    ciudad/  muralla.ts  edificios.ts  danos.ts
+    ciudad/  muralla.ts  edificios.ts  danos.ts  escalas.ts
     tropas/  hornear.ts  multitud.ts     ya creados y probados
              modelos.ts (carga los GLB)  material.ts (color de bando y metal)
              estado.ts (animación y nivel de detalle)  soldados.ts (dibuja todas)  marcas.ts

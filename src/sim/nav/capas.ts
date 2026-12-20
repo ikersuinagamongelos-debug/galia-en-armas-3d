@@ -63,13 +63,14 @@ export function murallaCerca(m: Mundo, x: number, z: number, max = 6): Lugar | n
  * Plan completo de una tropa como puntos (x, z, capa). Si cambia de capa usa la escalera que menos rodeo da.
  * Suelo → adarve: ir al pie de la escalera, subir, andar por el adarve. Adarve → suelo: al revés.
  */
-export function planear(m: Mundo, desde: { x: number; z: number; capa: 0 | 1 }, x: number, z: number, capa: 0 | 1): number[] {
+export function planear(m: Mundo, desde: { x: number; z: number; capa: 0 | 1; bando?: number }, x: number, z: number, capa: 0 | 1): number[] {
   if (desde.capa === 0 && capa === 0) return [x, z, 0];
   const l = murallaCerca(m, capa ? x : desde.x, capa ? z : desde.z, capa ? 8 : 4);
-  if (!l || !l.escaleras.length) return capa ? [] : [x, z, 0];
+  const pasos = l ? [...l.escaleras, ...l.escalas.filter((e) => e.bando === desde.bando && e.falta <= 0).map((e): [number, number, number, number] => [e.x, e.z, e.tx, e.tz])] : [];
+  if (!l || !pasos.length) return capa ? [] : [x, z, 0];
   if (desde.capa === 1 && capa === 1) { const r = rutaAdarve(l, desde.x, desde.z, x, z); return r ? conCapa(r, 1) : []; }
   let mejor: number[] = [], coste = Infinity;
-  for (const [ex, ez, tx, tz] of l.escaleras) {
+  for (const [ex, ez, tx, tz] of pasos) {
     const arriba = desde.capa === 1 ? rutaAdarve(l, desde.x, desde.z, tx, tz) : rutaAdarve(l, tx, tz, x, z);
     if (!arriba) continue;
     const c = desde.capa === 1 ? Math.hypot(ex - x, ez - z) + arriba.length : Math.hypot(ex - desde.x, ez - desde.z) + arriba.length;
