@@ -1,3 +1,5 @@
+import type { Terreno } from './nav/rejilla';
+
 /** Estado completo de la partida. Solo datos: `juego/guardar.ts` lo convierte a JSON y vuelve. Ningún sistema guarda estado fuera de aquí. */
 export type Bando = 0 | 1 | 2; // 0 Roma, 1 galos, 2 neutrales
 export type Capa = 0 | 1; // 0 suelo, 1 adarve
@@ -27,6 +29,7 @@ export interface Mundo {
   tropas: Map<number, Tropa>; lugares: Lugar[]; mejoras: Record<string, number>[];
   vision: Uint8Array[]; // por bando, 256 x 256: 0 sin explorar, 1 explorado, 2 visible
   ganador: Bando | null;
+  terreno: Terreno; // no se guarda: sale otra vez de la semilla
 }
 export const PASO = 1 / 20; // segundos por paso de simulación
 export const LADO = 512; // metros
