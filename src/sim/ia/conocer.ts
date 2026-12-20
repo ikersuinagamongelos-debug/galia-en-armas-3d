@@ -42,7 +42,8 @@ export function puertaDeAsalto(m: Mundo, l: Lugar, desde: Tropa): PiezaMuralla |
   const puertas = l.muralla.filter((p) => p.clase === 'puerta').sort((a, b) => distancia(fuera(l, a, IA.distanciaAsalto), desde) - distancia(fuera(l, b, IA.distanciaAsalto), desde));
   for (const p of puertas) {
     const s = fuera(l, p, IA.distanciaAsalto), d = campo(m, desde.bando, celdaPisable(m, desde.bando, celdaDe(s.x, s.z)));
-    if (d[celdaPisable(m, desde.bando, celdaDe(desde.x, desde.z))]! < Infinity) return p; // se llega andando por fuera
+    const pie = fuera(l, p, 5); // justo delante de la puerta: una puerta que da al río no sirve
+    if (d[celdaPisable(m, desde.bando, celdaDe(desde.x, desde.z))]! < Infinity && d[celdaDe(pie.x, pie.z)]! < Infinity) return p; // se llega andando por fuera
   }
   return null;
 }
@@ -55,5 +56,5 @@ export function tramoDebil(l: Lugar, puerta: PiezaMuralla): PiezaMuralla | null 
   return bajos[Math.min(2, bajos.length - 1)] ?? null;
 }
 
-/** ¿Hay ya un hueco por el que entrar? */
-export const abierta = (l: Lugar): boolean => !l.muralla.length || l.muralla.some((p) => p.vida <= 0);
+/** ¿Hay ya un hueco por el que entrar? Solo cuenta si por fuera da a tierra firme. */
+export const abierta = (m: Mundo, l: Lugar): boolean => !l.muralla.length || l.muralla.some((p) => { if (p.vida > 0) return false; const pie = fuera(l, p, 5); return m.terreno.paso[celdaDe(pie.x, pie.z)] !== 0; });

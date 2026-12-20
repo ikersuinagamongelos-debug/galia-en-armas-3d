@@ -6,6 +6,7 @@ import { deTexto, leerGuardada } from './juego/guardar';
 import { aPantalla, tocarMundo } from './juego/seleccion';
 import { alturaPie } from './render/ciudad/adarve';
 import { menuInicio } from './ui/menu';
+import { portada } from './juego/portada';
 import { DIFICULTADES, type Dificultad } from './data/ia';
 
 const consulta = new URLSearchParams(location.search);
@@ -26,7 +27,9 @@ if (consulta.get('prueba') === 'multitud') {
   let jugador: 0 | 1 = consulta.get('bando') === '1' ? 1 : 0, semilla = Number(consulta.get('semilla') ?? 7), guardada = null as ReturnType<typeof leerGuardada>;
   if (!directo) {
     estado.hidden = true;
+    const pararPortada = portada(edificiosCargando, modelosCargando);
     const g = leerGuardada(), eleccion = await menuInicio(document.body, !!g);
+    pararPortada();
     estado.hidden = false;
     if (eleccion.seguir && g) { guardada = g; jugador = g.jugador; semilla = g.semilla; } else { jugador = eleccion.jugador; semilla = Math.floor(Math.random() * 1e6); }
     dificultad = eleccion.dificultad;

@@ -26,7 +26,8 @@ function ir(m: Mundo, ia: EstadoIA, o: Orden[], e: Ejercito, x: number, z: numbe
 /** Ciudad que atacar: la más cercana que no sea suya; las del rival primero si están a menos del doble de distancia. */
 function elegirObjetivo(m: Mundo, ia: EstadoIA, v: Vista, e: Ejercito, rival: number): Lugar | undefined {
   const peso = (l: Lugar): number => distancia(l, e.h) * (l.bando === rival ? 0.5 : 1);
-  return v.conocidos.filter((l) => l.tipo === 'ciudad' && !((ia.descartes[l.id] ?? 0) > m.paso)).sort((a, b) => peso(a) - peso(b))[0];
+  const ciudades = v.conocidos.filter((l) => l.tipo === 'ciudad').sort((a, b) => peso(a) - peso(b));
+  return ciudades.find((l) => !((ia.descartes[l.id] ?? 0) > m.paso)) ?? ciudades[0]; // si todas están descartadas, la más cercana
 }
 
 /** Al principio toma aldeas, puestos y campamentos cercanos. */
@@ -46,7 +47,7 @@ function reunir(m: Mundo, ia: EstadoIA, v: Vista, e: Ejercito, o: Orden[]): bool
   const espera = m.paso - ia.desde, bastantes = (sinCiudades && e.tropas.length >= 6) || e.tropas.length >= Math.min(45, d.ejercito + ia.fracasos * IA.porFracaso);
   const racion = e.tropas.reduce((s, t) => s + t.racion, 0) / e.tropas.length;
   const listo = bastantes && espera > 20 * S && ((vida > 0.7 && racion > 12) || espera > 150 * S); // con hambre no se cura: no espera siempre
-  const quiereAriete = !!l && l.muralla.length > 0 && !abierta(l);
+  const quiereAriete = !!l && l.muralla.length > 0 && !abierta(m, l);
   if (!listo) { ir(m, ia, o, e, e.casa.x, e.casa.z, 'mover', 35); return quiereAriete; }
   if (!l) {
     // El rival ya no tiene ciudades: a por sus tropas, que se ven, o a explorar con todo el ejército.
@@ -71,6 +72,9 @@ function abastecer(m: Mundo, ia: EstadoIA, v: Vista, e: Ejercito, o: Orden[], sa
   const mulas = v.mias.filter((t) => t.tipo === 'mula' && t.carga?.recurso === 'comida' && t.carga.cantidad > 0);
   const sueltas = mulas.filter((t) => !t.heroe && !t.toma && v.propios.some((l) => distancia(t, l) < l.radio + 15));
   if (sueltas.length) o.push({ tipo: 'unir', tropas: ids(sueltas), heroe: e.h.id });
+  // Las mulas del ejército no reciben sus órdenes de marcha: si se quedan atrás, van solas hasta el héroe.
+  const atras = mulas.filter((t) => t.heroe === e.h.id && !t.ruta.length && distancia(t, e.h) > 25);
+  if (atras.length) o.push({ tipo: 'mover', tropas: ids(atras), x: e.h.x, z: e.h.z });
   const conElEjercito = mulas.filter((t) => t.heroe === e.h.id).reduce((s, t) => s + t.carga!.cantidad, 0);
   const racion = e.tropas.reduce((s, t) => s + t.racion, 0) / e.tropas.length;
   if (!salida && (conElEjercito > 200 || racion > 8 || m.paso - ia.ultimaMula < IA.cadaMula * S)) return;
@@ -93,13 +97,13 @@ function marchar(m: Mundo, ia: EstadoIA, v: Vista, e: Ejercito, l: Lugar, o: Ord
   ir(m, ia, o, e, s.x, s.z, 'avanzar', 18);
   if (e.ariete && parado(e.ariete) && distancia(e.ariete, s) > 20) o.push({ tipo: 'mover', tropas: [e.ariete.id], x: s.x, z: s.z });
   const llego = distancia(e.h, s) < 20 && (!e.ariete || distancia(e.ariete, s) < 40);
-  if (llego || (distancia(e.h, s) < 40 && m.paso - ia.desde > 240 * S)) cambiarFase(m, ia, abierta(l) || !ia.puerta ? 'tomar' : 'asedio');
+  if (llego || (distancia(e.h, s) < 40 && m.paso - ia.desde > 240 * S)) cambiarFase(m, ia, abierta(m, l) || !ia.puerta ? 'tomar' : 'asedio');
   else if (m.paso - ia.desde > 400 * S) cambiarFase(m, ia, 'reunir', `no llega: héroe ${e.h.x.toFixed(0)},${e.h.z.toFixed(0)} ${e.h.postura} ruta ${e.h.ruta.length} sitio ${s.x.toFixed(0)},${s.z.toFixed(0)}`); // no llega: vuelve
 }
 
 /** Ariete a la puerta, escalas a un tramo bajo, arqueros contra el adarve y el resto detrás. */
 function asediar(m: Mundo, ia: EstadoIA, v: Vista, e: Ejercito, l: Lugar, o: Orden[]): void {
-  if (abierta(l)) return cambiarFase(m, ia, 'tomar');
+  if (abierta(m, l)) return cambiarFase(m, ia, 'tomar');
   const puerta = l.muralla.find((p) => p.id === ia.puerta);
   if (e.ariete && puerta && puerta.vida > 0 && !e.ariete.objetivo) o.push({ tipo: 'atacar', tropas: [e.ariete.id], objetivo: puerta.id });
   const arriba = v.enemigas.filter((t) => t.capa === 1 && distancia(t, l) < l.radio + 15);
@@ -138,7 +142,9 @@ export function pensarEjercito(m: Mundo, ia: EstadoIA, v: Vista, e: Ejercito, o:
   if (!l || l.bando === ia.bando) { if (l) ia.fracasos = 0; cambiarFase(m, ia, 'reunir', 'tomada'); return false; }
   // Prudencia: si pierde demasiada fuerza, se retira a curarse.
   // Dentro de la ciudad ya no se echa atrás tan pronto: retirarse por las calles sale más caro.
-  if (fuerza(e.tropas) < DIFICULTAD[ia.dificultad].prudencia * (ia.fase === 'tomar' ? 0.5 : 1) * ia.fuerzaSalida) {
+  // Pero si los que tiene delante son aún menos, sigue: retirarse ganando regala la ciudad.
+  const delante = fuerza(v.enemigas.filter((t) => distancia(t, e.h) < 60 || distancia(t, l) < l.radio + 20));
+  if (fuerza(e.tropas) < DIFICULTAD[ia.dificultad].prudencia * (ia.fase === 'tomar' ? 0.5 : 1) * ia.fuerzaSalida && fuerza(e.tropas) < delante * 1.3) {
     o.push({ tipo: 'retirar', tropas: ids(e.ariete ? [...e.tropas, e.ariete] : e.tropas) });
     ia.fracasos++;
     cambiarFase(m, ia, 'reunir', `retirada ${Math.round(fuerza(e.tropas))}/${Math.round(ia.fuerzaSalida)} tropas ${e.tropas.length} vida ${(e.tropas.reduce((s, t) => s + t.vida / t.vidaMax, 0) / e.tropas.length).toFixed(2)} racion ${(e.tropas.reduce((s, t) => s + t.racion, 0) / e.tropas.length).toFixed(1)}`);
@@ -149,5 +155,5 @@ export function pensarEjercito(m: Mundo, ia: EstadoIA, v: Vista, e: Ejercito, o:
   if (ia.fase === 'marchar') marchar(m, ia, v, e, l, o);
   else if (ia.fase === 'asedio') asediar(m, ia, v, e, l, o);
   else tomar(m, ia, v, e, l, o);
-  return !!l.muralla.length && !abierta(l);
+  return !!l.muralla.length && !abierta(m, l);
 }

@@ -19,4 +19,6 @@ export const IA = {
   cadaMula: 60, // segundos entre mulas de comida para el ejército
   comidaDeseada: 1200, reservaComida: 250, // compra comida con el oro que pasa de la reserva hasta tener esta
   porFracaso: 8, // tropas de más que reúne tras cada ataque fallido
+  fallosParaDescartar: 2, // ataques fallidos a la misma ciudad antes de dejarla
+  descartar: 600, // segundos que la deja antes de volver a probar
 };

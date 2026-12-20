@@ -7,7 +7,7 @@ import { conNiebla } from '../niebla/aplicar';
 
 const MAX = 480, ALCANCE = 230;
 const FUEGO = [new THREE.Color('#ffd27a'), new THREE.Color('#ff7a1a'), new THREE.Color('#b8300a')];
-const HUMO = new THREE.Color('#4a4540'), POLVO = new THREE.Color('#b8a07a'), RAYO = new THREE.Color('#fff6c0');
+const HUMO = new THREE.Color('#4a4540'), POLVO = new THREE.Color('#cbb894'), RAYO = new THREE.Color('#fff6c0');
 
 /** Un grupo de motas que nacen, suben o caen y se apagan. Todo en arrays fijos: sin objetos por mota. */
 class Nube {
@@ -138,7 +138,7 @@ export class Particulas {
     for (const t of m.tropas.values()) {
       if (n >= 3) break;
       if (!t.ruta.length || t.capa || t.dentro || Math.random() > 0.02 || !ve(t.x, t.z)) continue;
-      this.humo.echar(t.x, alturaPie(m, t.x, t.z, 0) + 0.2, t.z, [0, 0.5, 0], ahora, 1.2, 0.4, 1.3, POLVO);
+      this.humo.echar(t.x, alturaPie(m, t.x, t.z, 0) + 0.2, t.z, [0, 0.4, 0], ahora, 1.1, 0.3, 0.8, POLVO);
       n++;
     }
   }

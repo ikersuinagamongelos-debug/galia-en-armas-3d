@@ -47,6 +47,7 @@ src/
     guardar.ts             guardado con número de versión
     control.ts             toques → elegir, abrir paneles u órdenes
     seleccion.ts           qué hay bajo el dedo (tropa, muralla, edificio, suelo)
+    portada.ts             escena del juego detrás del menú de inicio
   data/
     tropas.ts  edificios.ts  muralla.ts  bandos.ts  formaciones.ts
     economia.ts  ia.ts (dificultad)  textos.ts
@@ -78,6 +79,7 @@ src/
     tropas/  hornear.ts  multitud.ts     ya creados y probados
              modelos.ts (carga los GLB)  material.ts (color de bando y metal)
              estado.ts (animación y nivel de detalle)  soldados.ts (dibuja todas)  marcas.ts
+             monturas.ts (caballos con patas al trote y arietes con tronco que golpea)
     efectos/  flechas.ts  anillos.ts (tropas elegidas)  particulas.ts (fuego, humo, polvo, rayo)
   ui/
     interfaz.ts (lo junta todo)  contexto.ts (lo que la interfaz lee y manda)  dom.ts  iconos.ts

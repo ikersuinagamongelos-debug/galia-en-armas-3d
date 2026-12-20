@@ -67,3 +67,7 @@
 | 2026-12-20 | La IA ataca antes: primer ataque a los 6, 4 y 3 min según la dificultad | Las partidas llegaban a 45 min sin ganador |
 | 2026-12-20 | Sonido sintetizado con Web Audio, sin archivos, y botón de silencio en la barra | Nada que licenciar y casi nada que descargar. El audio arranca tras el primer toque, como piden los navegadores |
 | 2026-12-20 | Fuego, humo y polvo con motas instanciadas (dos dibujos en total), solo donde el jugador ve y cerca de la cámara | No revela nada de la niebla y cabe en el presupuesto |
+| 2026-12-20 | Caballos y arietes hechos con piezas de Three.js en `monturas.ts`, no en Blender | Se mueven por piezas (patas, tronco) sin esqueleto, cuestan 4 dibujos en total y no hay que tocar el horneado de animaciones. El jinete es el modelo de élite quieto encima |
+| 2026-12-20 | Portada: el mapa 3 con la ciudad romana detrás del menú, en un lienzo aparte que se borra al empezar | Enseña el juego desde el primer segundo sin mezclar su estado con el de la partida |
+| 2026-12-20 | La IA solo cuenta una puerta si delante hay tierra a la que se llega; tras dos ataques fallidos a una ciudad la deja 10 min | Había puertas que daban al río: la IA las rompía y se quedaba esperando dentro de la muralla |
+| 2026-12-20 | La IA no se retira si lo que tiene delante es aún más flojo | Se retiraba ganando y la ciudad se recuperaba |

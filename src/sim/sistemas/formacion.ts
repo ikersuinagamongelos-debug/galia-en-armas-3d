@@ -38,7 +38,7 @@ export function ejercitos(m: Mundo, _ev: Evento[]): void {
 export function unir(m: Mundo, h: Tropa, tropas: Tropa[]): number {
   let n = [...m.tropas.values()].filter((t) => t.heroe === h.id && t.tipo !== 'mula').length, k = 0;
   for (const t of tropas) {
-    if (t === h || t.tipo === 'heroe' || t.bando !== h.bando || n >= HEROE.maxTropas) continue;
+    if (t === h || t.tipo === 'heroe' || t.bando !== h.bando || (t.tipo !== 'mula' && n >= HEROE.maxTropas)) continue; // las mulas no cuentan
     if (t.tipo !== 'mula') n++;
     t.heroe = h.id; k++;
   }

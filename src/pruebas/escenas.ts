@@ -52,6 +52,26 @@ export async function ejecutar(nombre: string, p: Partida): Promise<void> {
     await new Promise((res) => setTimeout(res, 1200));
     console.info('asedio', l.nombre, 'puertaXZ', mx.toFixed(0), mz.toFixed(0), 'escalaXZ', e?.x.toFixed(0), e?.z.toFixed(0), 'mios', [...mundo.tropas.values()].filter((t) => t.capa === 1 && t.bando === jugador).map((t) => t.x.toFixed(0) + ',' + t.z.toFixed(0)).join(' '), 'flechas', fl, 'centinelas', [...mundo.tropas.values()].filter((t) => t.capa === 1).map((t) => Math.round(t.vida)).join(','), 'en vuelo', p.flechas.enVuelo, 'escalas', JSON.stringify(l.escalas.map((e) => e.falta)), 'arriba', [...mundo.tropas.values()].filter((t) => t.capa === 1 && t.bando === jugador).length, 'puerta', Math.round(puerta.vida), '/', puerta.vidaMax, JSON.stringify(p.soldados.cuenta));
   }
+  if (nombre === 'jinetes') {
+    // Caballería al trote y un ariete, de cerca.
+    const l = mundo.lugares.find((c) => c.bando === jugador && c.tipo === 'ciudad')!, r = Math.hypot(256 - l.x, 256 - l.z);
+    // Un claro sin árboles ni agua cerca de la ciudad.
+    const claro = (x: number, z: number): boolean => { for (let dz = -14; dz <= 14; dz += 2) for (let dx = -24; dx <= 24; dx += 2) { const c = Math.floor((z + dz) / 2) * 256 + Math.floor((x + dx) / 2); if (mundo.terreno.paso[c] !== 1 || mundo.terreno.bosque[c]! > 20) return false; } return true; };
+    let h = { x: l.x + (256 - l.x) / r * (l.radio + 30), z: l.z + (256 - l.z) / r * (l.radio + 30) };
+    busca: for (let d = l.radio + 20; d < 200; d += 6) for (let a = 0; a < 6.28; a += 0.3) { const x = l.x + Math.cos(a) * d, z = l.z + Math.sin(a) * d; if (x > 30 && z > 30 && x < 482 && z < 482 && claro(x, z)) { h = { x, z }; break busca; } }
+    const jinetes = Array.from({ length: 5 }, (_, k) => nuevaTropa(mundo, 'caballeria', jugador, h.x - 6 + k * 3, h.z + 4).id);
+    nuevaTropa(mundo, 'ariete', jugador, h.x + 6, h.z - 4);
+    aplicar(mundo, { bando: jugador, orden: { tipo: 'mover', tropas: jinetes, x: h.x - 40, z: h.z + 4 } });
+    const v = mundo.vision[jugador]!; v.fill(2); niebla.actualizar(v); p.ciudades.actualizar(v);
+    camara.estado.distancia = 22; camara.ir(h.x, h.z);
+    for (let i = 0; i < 10; i++) darPaso(mundo, [], aplicar);
+    await new Promise((r) => setTimeout(r, 900));
+    const j = jinetes.map((id) => mundo.tropas.get(id)!);
+    console.info('jinetes', j.map((t) => `${t.x.toFixed(0)},${t.z.toFixed(0)} ${t.postura}`).join(' '), 'centro', h.x.toFixed(0), h.z.toFixed(0));
+    camara.ir(j.reduce((s, t) => s + t.x, 0) / j.length + 4, j.reduce((s, t) => s + t.z, 0) / j.length - 2);
+    await new Promise((r) => setTimeout(r, 300));
+  }
+  if (nombre === 'partida') await (await import('./partidaAuto')).partidaAuto(p);
   if (nombre === 'fuego') {
     // Ciudad propia con casas ardiendo, casas heridas y un tramo de muralla roto.
     const l = mundo.lugares.find((c) => c.bando === jugador && c.tipo === 'ciudad')!;
