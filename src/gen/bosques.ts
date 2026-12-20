@@ -24,12 +24,13 @@ function distanciaAgua(h: Float32Array, agua: Float32Array): Float32Array {
 export interface Bosque { densidad: Uint8Array; arboles: Float32Array } // arboles: x, z, escala, tipo (0 pino, 1 roble)
 
 /** Fase final: bosques según humedad, altura y pendiente. Devuelve la densidad por celda y la posición de cada árbol. */
-export function hacerBosques(h: Float32Array, agua: Float32Array, r: () => number): Bosque {
+export function hacerBosques(h: Float32Array, agua: Float32Array, r: () => number, claros: number[][] = []): Bosque {
   const ruido = createNoise2D(r), humedad = distanciaAgua(h, agua), densidad = new Uint8Array(NN * NN);
   const lista: number[] = [];
   for (let cj = 1; cj < NN - 1; cj++) for (let ci = 1; ci < NN - 1; ci++) {
     const k = cj * 2 * NA + ci * 2, alt = h[k]!;
     if (agua[k]! > alt - 0.3) continue;
+    if (claros.some(([cx, cz, cr]) => Math.hypot(ci * CELDA - cx!, cj * CELDA - cz!) < cr!)) continue;
     const pend = Math.max(Math.abs(h[k + 2]! - h[k - 2]!), Math.abs(h[k + 2 * NA]! - h[k - 2 * NA]!)) / 4;
     const x = ci * CELDA, z = cj * CELDA;
     const n = ruido(x / 70, z / 70) * 0.6 + ruido(x / 18, z / 18) * 0.25;

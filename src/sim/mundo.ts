@@ -1,10 +1,12 @@
+import type { Nav } from './nav/cambios';
 import type { Terreno } from './nav/rejilla';
 
 /** Estado completo de la partida. Solo datos: `juego/guardar.ts` lo convierte a JSON y vuelve. Ningún sistema guarda estado fuera de aquí. */
 export type Bando = 0 | 1 | 2; // 0 Roma, 1 galos, 2 neutrales
 export type Capa = 0 | 1; // 0 suelo, 1 adarve
 export type TipoTropa = 'infanteria' | 'arquero' | 'lancero' | 'elite' | 'caballeria' | 'sanador' | 'heroe' | 'campesino' | 'mula' | 'ariete';
-export type TipoEdificio = 'foro' | 'cuartel' | 'establo' | 'herreria' | 'arena' | 'templo' | 'taberna' | 'taller' | 'casa';
+import type { TipoEdificio } from '../data/edificios';
+export type { TipoEdificio };
 export type TipoLugar = 'ciudad' | 'aldea' | 'puesto' | 'campamento' | 'ruina';
 export type Postura = 'quieto' | 'mover' | 'avanzar' | 'atacar' | 'capturar' | 'aguantar' | 'patrullar' | 'guarnicion' | 'entrar';
 
@@ -14,6 +16,7 @@ export interface Tropa {
   vida: number; vidaMax: number; nivel: number; experiencia: number; racion: number;
   postura: Postura; destino: [number, number, Capa] | null; objetivo: number; // id de tropa, pieza o edificio; 0 = ninguno
   heroe: number; recarga: number; carga?: { recurso: Recurso; cantidad: number };
+  ruta: number[]; // puntos de paso pendientes: x, z, capa, x, z, capa...
 }
 export type Recurso = 'oro' | 'comida';
 export interface Edificio { id: number; tipo: TipoEdificio; x: number; z: number; giro: number; vida: number; vidaMax: number; dentro: number[] }
@@ -23,6 +26,7 @@ export interface Lugar {
   id: number; tipo: TipoLugar; nombre: string; bando: Bando; x: number; z: number; radio: number;
   oro: number; comida: number; poblacion: number; poblacionMax: number; lealtad: number;
   edificios: Edificio[]; muralla: PiezaMuralla[]; cola: Pedido[]; ruta: { hasta: number; recurso: Recurso } | null;
+  emplazamiento: string; escaleras: [number, number, number, number][]; // escalera: base en el suelo de dentro y llegada al adarve
 }
 export interface Mundo {
   semilla: number; paso: number; siguienteId: number; azar: number; // azar: estado del generador, para que la partida se repita igual
@@ -30,6 +34,7 @@ export interface Mundo {
   vision: Uint8Array[]; // por bando, 256 x 256: 0 sin explorar, 1 explorado, 2 visible
   ganador: Bando | null;
   terreno: Terreno; // no se guarda: sale otra vez de la semilla
+  nav: Nav; // no se guarda: se calcula a partir de lo demás
 }
 export const PASO = 1 / 20; // segundos por paso de simulación
 export const LADO = 512; // metros

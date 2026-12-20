@@ -1,12 +1,13 @@
 import type { Evento } from './eventos';
 import type { Mundo } from './mundo';
 import type { OrdenDada } from './ordenes';
+import { movimiento } from './sistemas/movimiento';
 import { vision } from './sistemas/vision';
 
 /** Cada sistema hace una sola cosa, en su archivo de src/sim/sistemas, y recibe el mundo entero. */
 export type Sistema = (m: Mundo, ev: Evento[]) => void;
 /** Orden fijo de los sistemas. Añádelos aquí según se creen; el orden importa para que la partida se repita igual. */
-export const SISTEMAS: Sistema[] = [vision];
+export const SISTEMAS: Sistema[] = [movimiento, vision];
 
 /** Avanza un paso fijo. `aplicar` llega de src/sim/aplicar.ts cuando exista. */
 export function darPaso(m: Mundo, ordenes: OrdenDada[], aplicar: (m: Mundo, o: OrdenDada) => string, sistemas = SISTEMAS): Evento[] {

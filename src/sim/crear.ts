@@ -1,23 +1,52 @@
+import { EDIFICIOS, type TipoEdificio } from '../data/edificios';
+import { NIVELES_MURALLA } from '../data/muralla';
+import { TROPAS } from '../data/tropas';
+import { navVacia, rehacerNav } from './nav/cambios';
 import { NN, type Terreno } from './nav/rejilla';
 import type { Bando, Lugar, Mundo, TipoLugar, Tropa, TipoTropa } from './mundo';
 
-/** Lugar vacío con sus valores de partida. Las ciudades se completan en `gen/ciudad` y en los datos. */
+/** Lo que llega de `gen` para cada lugar (misma forma que `CiudadGen`, sin importar `gen`). */
+export interface LugarInicial {
+  sitio: { x: number; z: number; radio: number; bando: number; clase: 'ciudad' | 'aldea'; tipo: string };
+  nombre: string;
+  trazado: { piezas: { clase: 'tramo' | 'torre' | 'puerta'; ax: number; az: number; bx: number; bz: number }[]; escaleras: [number, number, number, number][] } | null;
+  edificios: { tipo: TipoEdificio; x: number; z: number; giro: number }[];
+}
+
 export function nuevoLugar(m: Mundo, tipo: TipoLugar, nombre: string, bando: Bando, x: number, z: number, radio: number): Lugar {
-  const l: Lugar = { id: m.siguienteId++, tipo, nombre, bando, x, z, radio, oro: 0, comida: 0, poblacion: 0, poblacionMax: 0, lealtad: 100, edificios: [], muralla: [], cola: [], ruta: null };
+  const l: Lugar = { id: m.siguienteId++, tipo, nombre, bando, x, z, radio, oro: 0, comida: 0, poblacion: 0, poblacionMax: 0, lealtad: 100, edificios: [], muralla: [], cola: [], ruta: null, emplazamiento: 'llano', escaleras: [] };
   m.lugares.push(l);
   return l;
 }
 
-export function nuevaTropa(m: Mundo, tipo: TipoTropa, bando: Bando, x: number, z: number, vida = 100): Tropa {
-  const t: Tropa = { id: m.siguienteId++, tipo, bando, x, z, capa: 0, rumbo: 0, vida, vidaMax: vida, nivel: 1, experiencia: 0, racion: 1, postura: 'quieto', destino: null, objetivo: 0, heroe: 0, recarga: 0 };
+export function nuevaTropa(m: Mundo, tipo: TipoTropa, bando: Bando, x: number, z: number): Tropa {
+  const vida = TROPAS[tipo].vida;
+  const t: Tropa = { id: m.siguienteId++, tipo, bando, x, z, capa: 0, rumbo: 0, vida, vidaMax: vida, nivel: 1, experiencia: 0, racion: TROPAS[tipo].comida, postura: 'quieto', destino: null, objetivo: 0, heroe: 0, recarga: 0, ruta: [] };
   m.tropas.set(t.id, t);
   return t;
 }
 
-/** Mundo vacío sobre un terreno ya generado. */
-export function crearMundo(semilla: number, terreno: Terreno): Mundo {
-  return {
+/** Mundo sobre un terreno ya generado, con sus ciudades, murallas y edificios. */
+export function crearMundo(semilla: number, terreno: Terreno, lugares: LugarInicial[] = []): Mundo {
+  const m: Mundo = {
     semilla, paso: 0, siguienteId: 1, azar: semilla, tropas: new Map(), lugares: [], mejoras: [{}, {}, {}],
-    vision: [new Uint8Array(NN * NN), new Uint8Array(NN * NN), new Uint8Array(NN * NN)], ganador: null, terreno,
+    vision: [new Uint8Array(NN * NN), new Uint8Array(NN * NN), new Uint8Array(NN * NN)], ganador: null, terreno, nav: navVacia(),
   };
+  for (const c of lugares) {
+    const s = c.sitio, l = nuevoLugar(m, s.clase, c.nombre, s.bando as Bando, s.x, s.z, s.radio);
+    l.emplazamiento = s.tipo;
+    for (const e of c.edificios) {
+      const vida = EDIFICIOS[e.tipo].vida;
+      l.edificios.push({ id: m.siguienteId++, tipo: e.tipo, x: e.x, z: e.z, giro: e.giro, vida, vidaMax: vida, dentro: [] });
+    }
+    if (!c.trazado) continue;
+    const nivel = s.bando === 2 ? 1 : 2, n = NIVELES_MURALLA[nivel];
+    for (const p of c.trazado.piezas) {
+      const vida = p.clase === 'torre' ? n.vidaTorre : p.clase === 'puerta' ? n.vidaPuerta : n.vidaTramo;
+      l.muralla.push({ id: m.siguienteId++, ...p, nivel, vida, vidaMax: vida, abierta: true });
+    }
+    l.escaleras = c.trazado.escaleras;
+  }
+  rehacerNav(m);
+  return m;
 }

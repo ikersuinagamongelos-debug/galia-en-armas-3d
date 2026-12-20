@@ -16,3 +16,8 @@
 | 2026-12-20 | Malla del terreno a 2 m (257 × 257, 131.000 triángulos) aunque las alturas van a 1 m | Presupuesto de 400.000 triángulos |
 | 2026-12-20 | El terreno sin explorar se aplana en el sombreador y los árboles sin explorar no se dibujan | R9: lo no explorado no deja ver siluetas |
 | 2026-12-20 | Ríos trazados con camino de menor coste en rejilla de 4 m, superficie siempre bajando | Así nunca se quedan atascados en un hoyo |
+| 2026-12-20 | Murallas y edificios se modelan por código en Three.js (`render/ciudad/`), no en Blender | Se adaptan al relieve de cada semilla y se rehacen al mejorar o romperse. Un dibujo por lugar |
+| 2026-12-20 | El adarve es una cadena de piezas; se anda en línea recta por él y se sube por escaleras fijas | Más simple que una rejilla de segunda capa y cumple R3 |
+| 2026-12-20 | Donde el terreno cierra (río o roca), no se construye muro | Así el río del meandro y las paredes del cañón hacen de defensa (R7) |
+| 2026-12-20 | Las puertas solo dejan pasar al dueño (si están abiertas). Las ciudades neutrales tienen muralla de nivel 1; las capitales, de nivel 2 | Lo pide `ciudad.md`: cerrada para el enemigo |
+| 2026-12-20 | `Mundo.nav` guarda la rejilla de muros y los campos de rutas, sin serializar | Se calcula del resto del mundo |

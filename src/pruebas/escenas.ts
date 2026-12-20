@@ -13,5 +13,14 @@ export async function ejecutar(nombre: string, p: Partida): Promise<void> {
     niebla.actualizar(v);
     camara.estado.distancia = 230; camara.ir(x + 40, z + 30);
   }
-  if (nombre === 'todo') { p.reloj.pausa = true; mundo.vision[jugador]!.fill(2); niebla.actualizar(mundo.vision[jugador]!); camara.estado.distancia = 300; camara.ir(256, 290); }
+  const ciudad = /^ciudad(\d)$/.exec(nombre);
+  if (ciudad) {
+    // Mira de cerca una ciudad concreta, con todo descubierto.
+    const l = mundo.lugares.filter((x) => x.muralla.length)[Number(ciudad[1])] ?? mundo.lugares[0]!;
+    p.reloj.pausa = true; mundo.vision[jugador]!.fill(2); niebla.actualizar(mundo.vision[jugador]!); p.ciudades.actualizar(mundo.vision[jugador]!);
+    const gen = p.mapa.ciudades.find((c) => c.nombre === l.nombre)!.sitio;
+    camara.estado.distancia = 105; camara.estado.giro = gen.tipo === 'canon' ? Math.atan2(-Math.cos(gen.eje), -Math.sin(gen.eje)) : 0.6; camara.ir(l.x, l.z);
+    console.info('ciudad', l.nombre, l.emplazamiento, 'piezas', l.muralla.length, 'edificios', l.edificios.length);
+  }
+  if (nombre === 'todo') { p.reloj.pausa = true; mundo.vision[jugador]!.fill(2); niebla.actualizar(mundo.vision[jugador]!); p.ciudades.actualizar(mundo.vision[jugador]!); camara.estado.distancia = 300; camara.ir(256, 290); }
 }
